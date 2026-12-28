@@ -2,6 +2,90 @@
   "discography": [],
   "work": [
     {
+      "album": "The Best of Tecnomind Music Vol. 2 (Special 100 Releases)",
+      "tracks": [
+        "16. Paul Pollux feat. Nana – Feel The Light (Vivit Remix)"
+      ],
+      "image": "./assets/work/tecnomind-best-100.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX VIII -Evil Devil Epic-",
+      "tracks": [
+        "08. Vivit – Devils Sanctuary"
+      ],
+      "image": "./assets/work/hardcore-technix-8.jpg"
+    },
+    {
+      "album": "The Best of Tecnomind Music (Special 50 Releases)",
+      "tracks": [
+        "11. Nakhiya – Aureum Indigo (Vivit Remix)"
+      ],
+      "image": "./assets/work/tecnomind-best-50.jpg"
+    },
+    {
+      "album": "Beat of Shine",
+      "tracks": [
+        "03. Vivit – Lolicon God Paisen"
+      ],
+      "image": "./assets/work/beat-of-shine.png"
+    },
+    {
+      "album": "Southern Tier – Waves of Summer",
+      "tracks": [
+        "03. Southern Tier – Waves of Summer (Vivit Remix)"
+      ],
+      "image": "./assets/work/southern-tier-waves-of-summer.jpg"
+    },
+    {
+      "album": "Nakhiya – Aureum Indigo (TMM013)",
+      "tracks": [
+        "03. Nakhiya – Aureum Indigo (Vivit Remix)"
+      ],
+      "image": "./assets/work/nakhiya-aureum-indigo.jpg"
+    },
+    {
+      "album": "Miami Beach Dance Anthems, Vol. 2",
+      "tracks": [
+        "13. Bardalimov – Trampoline (Vivit Remix)"
+      ],
+      "image": "./assets/work/miami-beach-dance-anthems-vol2.jpg"
+    },
+    {
+      "album": "Sensual Saxophone Compilation",
+      "tracks": [
+        "02. Vivit – Rio 2016"
+      ],
+      "image": "./assets/work/sensual-saxophone-compilation.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX 7 -Ultimate Happy Burst-",
+      "tracks": [
+        "06. Vivit – Popcorn Aqua"
+      ],
+      "image": "./assets/work/hardcore-technix-7.png"
+    },
+    {
+      "album": "HARDCORE TECHNIX 6 -Infinite Corridor-",
+      "tracks": [
+        "11. Vivit – Grim・∀・m"
+      ],
+      "image": "./assets/work/hardcore-technix-6.jpg"
+    },
+    {
+      "album": "CRYSTAL BLOSSOM",
+      "tracks": [
+        "04. Vivit – Frezen"
+      ],
+      "image": "./assets/work/crystal-blossom.jpg"
+    },
+    {
+      "album": "Sister's #Coda",
+      "tracks": [
+        "04. Vivit – Queen Disappears"
+      ],
+      "image": "./assets/work/sisters-coda.jpg"
+    },
+    {
       "album": "LTM – Binita (TMM048)",
       "tracks": [
         "05. LTM – Binita (Vivit Remix)",
@@ -68,7 +152,7 @@
     {
       "album": "HARDCORE TECHNIX3 -Blue splash-",
       "tracks": [
-        "02. Vivit – Rio 2016"
+        "09. Vivit – Hope of Hestia"
       ],
       "image": "./assets/work/hardcore-technix-3.jpg"
     },
