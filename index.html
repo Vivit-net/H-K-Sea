@@ -410,16 +410,31 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 1rem;
       background: rgba(3, 5, 8, 0.82);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
     }
     .release-modal.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .release-modal-panel {
+      transform: translateY(16px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .release-modal.open .release-modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
     }
     .release-card {
       text-align: left;
@@ -946,7 +961,7 @@
 
     <!-- ==================== SHARED RELEASE MODAL (WORK / DISCOGRAPHY) ==================== -->
   <div id="release-modal" class="release-modal" role="dialog" aria-modal="true" aria-labelledby="release-modal-title">
-    <div class="panel chamfer w-full max-w-2xl overflow-hidden shadow-2xl border border-white/15">
+    <div class="release-modal-panel panel chamfer w-full max-w-2xl overflow-hidden shadow-2xl border border-white/15">
       <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-white/10 bg-black/40">
         <div class="flex items-center gap-3 min-w-0">
           <span id="release-modal-label" class="font-mono-tech text-[11px] tracking-[0.25em] text-[var(--accent)] uppercase">WORK</span>
@@ -1360,6 +1375,7 @@
       {
             "album": "TOY BOX STORM",
             "tracks": [
+                  "08. Vivit – Antique Cup",
                   "13. Vivit – Culmination"
             ],
             "image": "./assets/work/toy-box-storm.png"
