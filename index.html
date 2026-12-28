@@ -800,7 +800,7 @@
             <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">Work</h1>
           </div>
           <p class="font-mono-tech text-xs text-[var(--muted)]">
-            <span id="work-count">32</span> Releases
+            <span id="work-count">51</span> Releases
           </p>
         </div>
 
@@ -1265,232 +1265,367 @@
       }
       // 10. Work Grid Loader (reads works.json on GitHub Pages, falls back offline)
       const fallbackWorks = [
-        {
-                "album": "The Best of Tecnomind Music Vol. 2 (Special 100 Releases)",
-                "tracks": [
-                        "16. Paul Pollux feat. Nana – Feel The Light (Vivit Remix)"
-                ],
-                "image": "./assets/work/tecnomind-best-100.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX VIII -Evil Devil Epic-",
-                "tracks": [
-                        "08. Vivit – Devils Sanctuary"
-                ],
-                "image": "./assets/work/hardcore-technix-8.jpg"
-        },
-        {
-                "album": "The Best of Tecnomind Music (Special 50 Releases)",
-                "tracks": [
-                        "11. Nakhiya – Aureum Indigo (Vivit Remix)"
-                ],
-                "image": "./assets/work/tecnomind-best-50.jpg"
-        },
-        {
-                "album": "LTM – Binita (TMM048)",
-                "tracks": [
-                        "05. LTM – Binita (Vivit Remix)",
-                        "06. LTM – Binita (Vivit Radio Edit)"
-                ],
-                "image": "./assets/work/ltm-binita.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX 7 -Ultimate Happy Burst-",
-                "tracks": [
-                        "06. Vivit – Popcorn Aqua"
-                ],
-                "image": "./assets/work/hardcore-technix-7.png"
-        },
-        {
-                "album": "Sublitrance – Dimensionale (TMM045)",
-                "tracks": [
-                        "06. Sublitrance – Dimensionale (S.Rapid Remix)"
-                ],
-                "image": "./assets/work/sublitrance-dimensionale.jpg"
-        },
-        {
-                "album": "Beat of Shine",
-                "tracks": [
-                        "03. Vivit – Lolicon God Paisen"
-                ],
-                "image": "./assets/work/beat-of-shine.png"
-        },
-        {
-                "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
-                "tracks": [
-                        "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
-                ],
-                "image": "./assets/work/chuvstvami-remixes-ep.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX 6 -Infinite Corridor-",
-                "tracks": [
-                        "11. Vivit – Grim・∀・m"
-                ],
-                "image": "./assets/work/hardcore-technix-6.jpg"
-        },
-        {
-                "album": "東方雑破月",
-                "tracks": [
-                        "03. Vivit – A Dream'1000"
-                ],
-                "image": "./assets/work/touhou-zappagetsu.jpg"
-        },
-        {
-                "album": "Southern Tier – Waves of Summer",
-                "tracks": [
-                        "03. Southern Tier – Waves of Summer (Vivit Remix)"
-                ],
-                "image": "./assets/work/southern-tier-waves-of-summer.jpg"
-        },
-        {
-                "album": "Nakhiya – Aureum Indigo (TMM013)",
-                "tracks": [
-                        "03. Nakhiya – Aureum Indigo (Vivit Remix)"
-                ],
-                "image": "./assets/work/nakhiya-aureum-indigo.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX 伍 -錦上添花-",
-                "tracks": [
-                        "03. Vivit – Kiyomizu-JP"
-                ],
-                "image": "./assets/work/hardcore-technix-5.jpg"
-        },
-        {
-                "album": "Dive into Virtual World!!",
-                "tracks": [
-                        "04. Vivit – Nano Guardian"
-                ],
-                "image": "./assets/work/dive-into-virtual-world.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX 4 -Halloween Wonderland-",
-                "tracks": [
-                        "04. Vivit – Trickland"
-                ],
-                "image": "./assets/work/hardcore-technix-4.jpg"
-        },
-        {
-                "album": "東方雑破祭",
-                "tracks": [
-                        "03. Vivit – Chinese Tea Cup"
-                ],
-                "image": "./assets/work/touhou-zappasai.jpg"
-        },
-        {
-                "album": "Sister's #Coda",
-                "tracks": [
-                        "04. Vivit – Queen Disappears"
-                ],
-                "image": "./assets/work/sisters-coda.jpg"
-        },
-        {
-                "album": "Rumbling Floor",
-                "tracks": [
-                        "02. Vivit – Wailea"
-                ],
-                "image": "./assets/work/rumbling-floor.jpg"
-        },
-        {
-                "album": "CRYSTAL BLOSSOM",
-                "tracks": [
-                        "04. Vivit – Frezen"
-                ],
-                "image": "./assets/work/crystal-blossom.jpg"
-        },
-        {
-                "album": "Miami Beach Dance Anthems, Vol. 2",
-                "tracks": [
-                        "13. Bardalimov – Trampoline (Vivit Remix)"
-                ],
-                "image": "./assets/work/miami-beach-dance-anthems-vol2.jpg"
-        },
-        {
-                "album": "Sensual Saxophone Compilation",
-                "tracks": [
-                        "02. Vivit – Rio 2016"
-                ],
-                "image": "./assets/work/sensual-saxophone-compilation.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX3 -Blue splash-",
-                "tracks": [
-                        "09. Vivit – Hope of Hestia"
-                ],
-                "image": "./assets/work/hardcore-technix-3.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX2 -GENOCIDE-",
-                "tracks": [
-                        "08. Vivit – Diablo"
-                ],
-                "image": "./assets/work/hardcore-technix-2.jpg"
-        },
-        {
-                "album": "THE APRIL RELEASES 2016",
-                "tracks": [
-                        "11. Vivit – Syuri (Original Mix)"
-                ],
-                "image": "./assets/work/the-april-releases-2016.jpg"
-        },
-        {
-                "album": "EDM COOKiNG STUDiO",
-                "tracks": [
-                        "04. Vivit – Japanese food"
-                ],
-                "image": "./assets/work/edm-cooking-studio.jpg"
-        },
-        {
-                "album": "HARDCORE TECHNIX",
-                "tracks": [
-                        "02. Vivit – Lost Summer"
-                ],
-                "image": "./assets/work/hardcore-technix.jpg"
-        },
-        {
-                "album": "山崎MAXスピード ver.DOWNHILL",
-                "tracks": [
-                        "02. Vivit – Dive Driver",
-                        "06. TadashiYamamoto – Road (Vivit Remix)"
-                ],
-                "image": "./assets/work/mazz-cd-omote.jpg"
-        },
-        {
-                "album": "The pretty girls",
-                "tracks": [
-                        "04. Vivit – Love Daughter (O・TE・N・BA)"
-                ],
-                "image": "./assets/work/the-pretty-girls.jpg"
-        },
-        {
-                "album": "Throbbing Hearts",
-                "tracks": [
-                        "08. Vivit – Paradise Beats"
-                ],
-                "image": "./assets/work/throbbing-hearts.jpg"
-        },
-        {
-                "album": "EDM COOKiNG STUDiO",
-                "tracks": [
-                        "02. Vivit – Fried Rice"
-                ],
-                "image": "./assets/work/edm-cooking-studio-alt.jpg"
-        },
-        {
-                "album": "Artist Collections Vol.4",
-                "tracks": [
-                        "04. Vivit – Atria"
-                ],
-                "image": "./assets/work/artist-collections-vol4.jpg"
-        },
-        {
-                "album": "ヒゲオヤジ (sbfr0057)",
-                "tracks": [
-                        "01. Vivit – The Ground BGM (8Bit Hardcore)"
-                ],
-                "image": "./assets/work/sbfr0057.jpg"
-        }
+      {
+            "album": "HARDCORE TECHNIX 17 -Banging!!!-",
+            "tracks": [
+                  "06. Vivit – Cyber Vision"
+            ],
+            "image": "./assets/work/hardcore-technix-17.png"
+      },
+      {
+            "album": "HARDCORE TECHNIX 16 -World End Roll-",
+            "tracks": [
+                  "05. Vivit – Gothic Form"
+            ],
+            "image": "./assets/work/hardcore-technix-16.webp"
+      },
+      {
+            "album": "impressesky V",
+            "tracks": [
+                  "06. Vivit – Stella Nox"
+            ],
+            "image": "./assets/work/impressesky-5.webp"
+      },
+      {
+            "album": "TOY BOX STORM",
+            "tracks": [
+                  "13. Vivit – Culmination"
+            ],
+            "image": "./assets/work/toy-box-storm.png"
+      },
+      {
+            "album": "impressesky IV",
+            "tracks": [
+                  "06. Vivit – Star Atlas"
+            ],
+            "image": "./assets/work/impressesky-4.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 15 -行雲流水-",
+            "tracks": [
+                  "07. Vivit – Welcome to Japan!!"
+            ],
+            "image": "./assets/work/hardcore-technix-15.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 14 -Tales of a Terror-",
+            "tracks": [
+                  "07. Vivit – Uncanny"
+            ],
+            "image": "./assets/work/hardcore-technix-14.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 13 -Mystery Mermaid-",
+            "tracks": [
+                  "02. Vivit – Coelacanth"
+            ],
+            "image": "./assets/work/hardcore-technix-13.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 12 -Fall to the darkside-",
+            "tracks": [
+                  "08. Vivit – Nero Corvino"
+            ],
+            "image": "./assets/work/hardcore-technix-12.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 11 -hardcore to reboot-",
+            "tracks": [
+                  "06. Vivit – Restart feat. 初音ミク"
+            ],
+            "image": "./assets/work/hardcore-technix-11.webp"
+      },
+      {
+            "album": "impressesky II",
+            "tracks": [
+                  "05. Vivit – Orgel"
+            ],
+            "image": "./assets/work/impressesky-2.webp"
+      },
+      {
+            "album": "Liquidism, Vol. 13",
+            "tracks": [
+                  "03. Vivit – Nice Over"
+            ],
+            "image": "./assets/work/liquidism-vol13.webp"
+      },
+      {
+            "album": "Lots of Talent Vol. 5",
+            "tracks": [
+                  "05. Vivit – Chamomile (Original Mix)",
+                  "06. Vivit – Chamomile (Radio Edit)"
+            ],
+            "image": "./assets/work/lots-of-talent-vol5.webp"
+      },
+      {
+            "album": "VicTone – Dreams Can Be True",
+            "tracks": [
+                  "03. VicTone – Dreams can be true (Vivit Remix)",
+                  "04. VicTone – Dreams can be true (Vivit Radio Edit)"
+            ],
+            "image": "./assets/work/victone-dreams-can-be-true.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX 10 -Dooms Pandemic-",
+            "tracks": [
+                  "02. Vivit – Digital Vision"
+            ],
+            "image": "./assets/work/hardcore-technix-10.webp"
+      },
+      {
+            "album": "HARDCORE TECHNIX Q -Queen of Kowloon-",
+            "tracks": [
+                  "03. Vivit – Regina"
+            ],
+            "image": "./assets/work/hardcore-technix-q.png"
+      },
+      {
+            "album": "The Best of Tecnomind Music Vol. 2 (Special 100 Releases)",
+            "tracks": [
+                  "16. Paul Pollux feat. Nana – Feel The Light (Vivit Remix)"
+            ],
+            "image": "./assets/work/tecnomind-best-100.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX VIII -Evil Devil Epic-",
+            "tracks": [
+                  "08. Vivit – Devils Sanctuary"
+            ],
+            "image": "./assets/work/hardcore-technix-8.jpg"
+      },
+      {
+            "album": "The Best of Tecnomind Music (Special 50 Releases)",
+            "tracks": [
+                  "11. Nakhiya – Aureum Indigo (Vivit Remix)"
+            ],
+            "image": "./assets/work/tecnomind-best-50.jpg"
+      },
+      {
+            "album": "LTM – Binita (TMM048)",
+            "tracks": [
+                  "05. LTM – Binita (Vivit Remix)",
+                  "06. LTM – Binita (Vivit Radio Edit)"
+            ],
+            "image": "./assets/work/ltm-binita.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX 7 -Ultimate Happy Burst-",
+            "tracks": [
+                  "06. Vivit – Popcorn Aqua"
+            ],
+            "image": "./assets/work/hardcore-technix-7.png"
+      },
+      {
+            "album": "Sublitrance – Dimensionale (TMM045)",
+            "tracks": [
+                  "06. Sublitrance – Dimensionale (S.Rapid Remix)"
+            ],
+            "image": "./assets/work/sublitrance-dimensionale.jpg"
+      },
+      {
+            "album": "Beat of Shine",
+            "tracks": [
+                  "03. Vivit – Lolicon God Paisen"
+            ],
+            "image": "./assets/work/beat-of-shine.png"
+      },
+      {
+            "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
+            "tracks": [
+                  "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
+            ],
+            "image": "./assets/work/chuvstvami-remixes-ep.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX 6 -Infinite Corridor-",
+            "tracks": [
+                  "11. Vivit – Grim・∀・m"
+            ],
+            "image": "./assets/work/hardcore-technix-6.jpg"
+      },
+      {
+            "album": "東方雑破月",
+            "tracks": [
+                  "03. Vivit – A Dream'1000"
+            ],
+            "image": "./assets/work/touhou-zappagetsu.jpg"
+      },
+      {
+            "album": "Southern Tier – Waves of Summer",
+            "tracks": [
+                  "03. Southern Tier – Waves of Summer (Vivit Remix)"
+            ],
+            "image": "./assets/work/southern-tier-waves-of-summer.jpg"
+      },
+      {
+            "album": "Nakhiya – Aureum Indigo (TMM013)",
+            "tracks": [
+                  "03. Nakhiya – Aureum Indigo (Vivit Remix)"
+            ],
+            "image": "./assets/work/nakhiya-aureum-indigo.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX 伍 -錦上添花-",
+            "tracks": [
+                  "03. Vivit – Kiyomizu-JP"
+            ],
+            "image": "./assets/work/hardcore-technix-5.jpg"
+      },
+      {
+            "album": "Dive into Virtual World!!",
+            "tracks": [
+                  "04. Vivit – Nano Guardian"
+            ],
+            "image": "./assets/work/dive-into-virtual-world.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX 4 -Halloween Wonderland-",
+            "tracks": [
+                  "04. Vivit – Trickland"
+            ],
+            "image": "./assets/work/hardcore-technix-4.jpg"
+      },
+      {
+            "album": "東方雑破祭",
+            "tracks": [
+                  "03. Vivit – Chinese Tea Cup"
+            ],
+            "image": "./assets/work/touhou-zappasai.jpg"
+      },
+      {
+            "album": "Sister's #Coda",
+            "tracks": [
+                  "04. Vivit – Queen Disappears"
+            ],
+            "image": "./assets/work/sisters-coda.jpg"
+      },
+      {
+            "album": "Rumbling Floor",
+            "tracks": [
+                  "02. Vivit – Wailea"
+            ],
+            "image": "./assets/work/rumbling-floor.jpg"
+      },
+      {
+            "album": "CRYSTAL BLOSSOM",
+            "tracks": [
+                  "04. Vivit – Frezen"
+            ],
+            "image": "./assets/work/crystal-blossom.jpg"
+      },
+      {
+            "album": "Miami Beach Dance Anthems, Vol. 2",
+            "tracks": [
+                  "13. Bardalimov – Trampoline (Vivit Remix)"
+            ],
+            "image": "./assets/work/miami-beach-dance-anthems-vol2.jpg"
+      },
+      {
+            "album": "Sensual Saxophone Compilation",
+            "tracks": [
+                  "02. Vivit – Rio 2016"
+            ],
+            "image": "./assets/work/sensual-saxophone-compilation.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX3 -Blue splash-",
+            "tracks": [
+                  "09. Vivit – Hope of Hestia"
+            ],
+            "image": "./assets/work/hardcore-technix-3.jpg"
+      },
+      {
+            "album": "sister's #3",
+            "tracks": [
+                  "02. Vivit – Autumn Beach"
+            ],
+            "image": "./assets/work/sisters-3.png"
+      },
+      {
+            "album": "Binaural Beats Therapy, Vol. 2",
+            "tracks": [
+                  "09. Vivit – Southern Countries (Original Mix)"
+            ],
+            "image": "./assets/work/binaural-beats-therapy-vol2.jpg"
+      },
+      {
+            "album": "sister's #2",
+            "tracks": [
+                  "02. Vivit feat. Cazsa – Violin Ghost"
+            ],
+            "image": "./assets/work/sisters-2.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX2 -GENOCIDE-",
+            "tracks": [
+                  "08. Vivit – Diablo"
+            ],
+            "image": "./assets/work/hardcore-technix-2.jpg"
+      },
+      {
+            "album": "THE APRIL RELEASES 2016",
+            "tracks": [
+                  "11. Vivit – Syuri (Original Mix)"
+            ],
+            "image": "./assets/work/the-april-releases-2016.jpg"
+      },
+      {
+            "album": "EDM COOKiNG STUDiO",
+            "tracks": [
+                  "04. Vivit – Japanese food"
+            ],
+            "image": "./assets/work/edm-cooking-studio.jpg"
+      },
+      {
+            "album": "HARDCORE TECHNIX",
+            "tracks": [
+                  "02. Vivit – Lost Summer"
+            ],
+            "image": "./assets/work/hardcore-technix.jpg"
+      },
+      {
+            "album": "山崎MAXスピード ver.DOWNHILL",
+            "tracks": [
+                  "02. Vivit – Dive Driver",
+                  "06. TadashiYamamoto – Road (Vivit Remix)"
+            ],
+            "image": "./assets/work/mazz-cd-omote.jpg"
+      },
+      {
+            "album": "The pretty girls",
+            "tracks": [
+                  "04. Vivit – Love Daughter (O・TE・N・BA)"
+            ],
+            "image": "./assets/work/the-pretty-girls.jpg"
+      },
+      {
+            "album": "Throbbing Hearts",
+            "tracks": [
+                  "08. Vivit – Paradise Beats"
+            ],
+            "image": "./assets/work/throbbing-hearts.jpg"
+      },
+      {
+            "album": "EDM COOKiNG STUDiO",
+            "tracks": [
+                  "02. Vivit – Fried Rice"
+            ],
+            "image": "./assets/work/edm-cooking-studio-alt.jpg"
+      },
+      {
+            "album": "Artist Collections Vol.4",
+            "tracks": [
+                  "04. Vivit – Atria"
+            ],
+            "image": "./assets/work/artist-collections-vol4.jpg"
+      },
+      {
+            "album": "ヒゲオヤジ (sbfr0057)",
+            "tracks": [
+                  "01. Vivit – The Ground BGM (8Bit Hardcore)"
+            ],
+            "image": "./assets/work/sbfr0057.jpg"
+      }
 ];
 
       function escapeHtml(str) {

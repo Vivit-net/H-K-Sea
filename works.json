@@ -2,6 +2,120 @@
   "discography": [],
   "work": [
     {
+      "album": "HARDCORE TECHNIX 17 -Banging!!!-",
+      "tracks": [
+        "06. Vivit – Cyber Vision"
+      ],
+      "image": "./assets/work/hardcore-technix-17.png"
+    },
+    {
+      "album": "HARDCORE TECHNIX 16 -World End Roll-",
+      "tracks": [
+        "05. Vivit – Gothic Form"
+      ],
+      "image": "./assets/work/hardcore-technix-16.webp"
+    },
+    {
+      "album": "impressesky V",
+      "tracks": [
+        "06. Vivit – Stella Nox"
+      ],
+      "image": "./assets/work/impressesky-5.webp"
+    },
+    {
+      "album": "TOY BOX STORM",
+      "tracks": [
+        "13. Vivit – Culmination"
+      ],
+      "image": "./assets/work/toy-box-storm.png"
+    },
+    {
+      "album": "impressesky IV",
+      "tracks": [
+        "06. Vivit – Star Atlas"
+      ],
+      "image": "./assets/work/impressesky-4.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 15 -行雲流水-",
+      "tracks": [
+        "07. Vivit – Welcome to Japan!!"
+      ],
+      "image": "./assets/work/hardcore-technix-15.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 14 -Tales of a Terror-",
+      "tracks": [
+        "07. Vivit – Uncanny"
+      ],
+      "image": "./assets/work/hardcore-technix-14.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 13 -Mystery Mermaid-",
+      "tracks": [
+        "02. Vivit – Coelacanth"
+      ],
+      "image": "./assets/work/hardcore-technix-13.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 12 -Fall to the darkside-",
+      "tracks": [
+        "08. Vivit – Nero Corvino"
+      ],
+      "image": "./assets/work/hardcore-technix-12.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 11 -hardcore to reboot-",
+      "tracks": [
+        "06. Vivit – Restart feat. 初音ミク"
+      ],
+      "image": "./assets/work/hardcore-technix-11.webp"
+    },
+    {
+      "album": "impressesky II",
+      "tracks": [
+        "05. Vivit – Orgel"
+      ],
+      "image": "./assets/work/impressesky-2.webp"
+    },
+    {
+      "album": "Liquidism, Vol. 13",
+      "tracks": [
+        "03. Vivit – Nice Over"
+      ],
+      "image": "./assets/work/liquidism-vol13.webp"
+    },
+    {
+      "album": "Lots of Talent Vol. 5",
+      "tracks": [
+        "05. Vivit – Chamomile (Original Mix)",
+        "06. Vivit – Chamomile (Radio Edit)"
+      ],
+      "image": "./assets/work/lots-of-talent-vol5.webp"
+    },
+    {
+      "album": "VicTone – Dreams Can Be True",
+      "tracks": [
+        "03. VicTone – Dreams can be true (Vivit Remix)",
+        "04. VicTone – Dreams can be true (Vivit Radio Edit)"
+      ],
+      "image": "./assets/work/victone-dreams-can-be-true.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX 10 -Dooms Pandemic-",
+      "tracks": [
+        "02. Vivit – Digital Vision"
+      ],
+      "image": "./assets/work/hardcore-technix-10.webp"
+    },
+    {
+      "album": "HARDCORE TECHNIX Q -Queen of Kowloon-",
+      "tracks": [
+        "03. Vivit – Regina"
+      ],
+      "image": "./assets/work/hardcore-technix-q.png"
+    },
+    {
       "album": "The Best of Tecnomind Music Vol. 2 (Special 100 Releases)",
       "tracks": [
         "16. Paul Pollux feat. Nana – Feel The Light (Vivit Remix)"
@@ -155,6 +269,27 @@
         "09. Vivit – Hope of Hestia"
       ],
       "image": "./assets/work/hardcore-technix-3.jpg"
+    },
+    {
+      "album": "sister's #3",
+      "tracks": [
+        "02. Vivit – Autumn Beach"
+      ],
+      "image": "./assets/work/sisters-3.png"
+    },
+    {
+      "album": "Binaural Beats Therapy, Vol. 2",
+      "tracks": [
+        "09. Vivit – Southern Countries (Original Mix)"
+      ],
+      "image": "./assets/work/binaural-beats-therapy-vol2.jpg"
+    },
+    {
+      "album": "sister's #2",
+      "tracks": [
+        "02. Vivit feat. Cazsa – Violin Ghost"
+      ],
+      "image": "./assets/work/sisters-2.jpg"
     },
     {
       "album": "HARDCORE TECHNIX2 -GENOCIDE-",
