@@ -44,6 +44,7 @@
     * { box-sizing: border-box; }
 
     html {
+      scrollbar-gutter: stable;
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-body);
@@ -414,13 +415,11 @@
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      background: rgba(3, 5, 8, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(3, 5, 8, 0.86);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.26s ease, visibility 0.26s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
     .release-modal.open {
       opacity: 1;
@@ -428,12 +427,13 @@
       pointer-events: auto;
     }
     .release-modal-panel {
-      transform: translateY(16px) scale(0.96);
+      transform: translate3d(0, 6px, 0);
       opacity: 0;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      will-change: opacity, transform;
     }
     .release-modal.open .release-modal-panel {
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0);
       opacity: 1;
     }
     .release-card {
@@ -1671,7 +1671,7 @@
             "image": "./assets/work/hardcore-technix.jpg"
       },
       {
-            "album": "山崎MAXスピード ver.DOWNHILL",
+            "album": "峠MAXスピード Ver.DownHill",
             "tracks": [
                   "02. Vivit – Dive Driver",
                   "06. TadashiYamamoto – Road (Vivit Remix)"
@@ -1731,6 +1731,7 @@
       const modalLink = document.getElementById('release-modal-link');
       const modalClose = document.getElementById('release-modal-close');
       const releaseStores = { work: [], discography: [] };
+      let modalCloseTimer = null;
 
       function openReleaseModal(section, index) {
         const list = releaseStores[section] || [];
@@ -1761,14 +1762,23 @@
           modalLinkWrap.classList.add('hidden');
         }
 
-        releaseModal.classList.add('open');
+        if (modalCloseTimer) { clearTimeout(modalCloseTimer); modalCloseTimer = null; }
+        const sbWidth = window.innerWidth - document.documentElement.clientWidth;
+        if (sbWidth > 0) {
+          document.body.style.paddingRight = sbWidth + 'px';
+        }
         document.body.style.overflow = 'hidden';
+        releaseModal.classList.add('open');
       }
 
       function closeReleaseModal() {
         if (!releaseModal || !releaseModal.classList.contains('open')) return;
         releaseModal.classList.remove('open');
-        document.body.style.overflow = '';
+        if (modalCloseTimer) clearTimeout(modalCloseTimer);
+        modalCloseTimer = setTimeout(function () {
+          document.body.style.overflow = '';
+          document.body.style.paddingRight = '';
+        }, 210);
       }
 
       if (modalClose) {
