@@ -23,11 +23,54 @@
       "image": "./assets/work/tecnomind-best-50.jpg"
     },
     {
+      "album": "LTM – Binita (TMM048)",
+      "tracks": [
+        "05. LTM – Binita (Vivit Remix)",
+        "06. LTM – Binita (Vivit Radio Edit)"
+      ],
+      "image": "./assets/work/ltm-binita.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX 7 -Ultimate Happy Burst-",
+      "tracks": [
+        "06. Vivit – Popcorn Aqua"
+      ],
+      "image": "./assets/work/hardcore-technix-7.png"
+    },
+    {
+      "album": "Sublitrance – Dimensionale (TMM045)",
+      "tracks": [
+        "06. Sublitrance – Dimensionale (S.Rapid Remix)"
+      ],
+      "image": "./assets/work/sublitrance-dimensionale.jpg"
+    },
+    {
       "album": "Beat of Shine",
       "tracks": [
         "03. Vivit – Lolicon God Paisen"
       ],
       "image": "./assets/work/beat-of-shine.png"
+    },
+    {
+      "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
+      "tracks": [
+        "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
+      ],
+      "image": "./assets/work/chuvstvami-remixes-ep.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX 6 -Infinite Corridor-",
+      "tracks": [
+        "11. Vivit – Grim・∀・m"
+      ],
+      "image": "./assets/work/hardcore-technix-6.jpg"
+    },
+    {
+      "album": "東方雑破月",
+      "tracks": [
+        "03. Vivit – A Dream'1000"
+      ],
+      "image": "./assets/work/touhou-zappagetsu.jpg"
     },
     {
       "album": "Southern Tier – Waves of Summer",
@@ -42,84 +85,6 @@
         "03. Nakhiya – Aureum Indigo (Vivit Remix)"
       ],
       "image": "./assets/work/nakhiya-aureum-indigo.jpg"
-    },
-    {
-      "album": "Miami Beach Dance Anthems, Vol. 2",
-      "tracks": [
-        "13. Bardalimov – Trampoline (Vivit Remix)"
-      ],
-      "image": "./assets/work/miami-beach-dance-anthems-vol2.jpg"
-    },
-    {
-      "album": "Sensual Saxophone Compilation",
-      "tracks": [
-        "02. Vivit – Rio 2016"
-      ],
-      "image": "./assets/work/sensual-saxophone-compilation.jpg"
-    },
-    {
-      "album": "HARDCORE TECHNIX 7 -Ultimate Happy Burst-",
-      "tracks": [
-        "06. Vivit – Popcorn Aqua"
-      ],
-      "image": "./assets/work/hardcore-technix-7.png"
-    },
-    {
-      "album": "HARDCORE TECHNIX 6 -Infinite Corridor-",
-      "tracks": [
-        "11. Vivit – Grim・∀・m"
-      ],
-      "image": "./assets/work/hardcore-technix-6.jpg"
-    },
-    {
-      "album": "CRYSTAL BLOSSOM",
-      "tracks": [
-        "04. Vivit – Frezen"
-      ],
-      "image": "./assets/work/crystal-blossom.jpg"
-    },
-    {
-      "album": "Sister's #Coda",
-      "tracks": [
-        "04. Vivit – Queen Disappears"
-      ],
-      "image": "./assets/work/sisters-coda.jpg"
-    },
-    {
-      "album": "LTM – Binita (TMM048)",
-      "tracks": [
-        "05. LTM – Binita (Vivit Remix)",
-        "06. LTM – Binita (Vivit Radio Edit)"
-      ],
-      "image": "./assets/work/ltm-binita.jpg"
-    },
-    {
-      "album": "Sublitrance – Dimensionale (TMM045)",
-      "tracks": [
-        "06. Sublitrance – Dimensionale (S.Rapid Remix)"
-      ],
-      "image": "./assets/work/sublitrance-dimensionale.jpg"
-    },
-    {
-      "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
-      "tracks": [
-        "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
-      ],
-      "image": "./assets/work/chuvstvami-remixes-ep.jpg"
-    },
-    {
-      "album": "東方雑破月",
-      "tracks": [
-        "03. Vivit – A Dream'1000"
-      ],
-      "image": "./assets/work/touhou-zappagetsu.jpg"
-    },
-    {
-      "album": "東方雑破祭",
-      "tracks": [
-        "03. Vivit – Chinese Tea Cup"
-      ],
-      "image": "./assets/work/touhou-zappasai.jpg"
     },
     {
       "album": "HARDCORE TECHNIX 伍 -錦上添花-",
@@ -143,11 +108,46 @@
       "image": "./assets/work/hardcore-technix-4.jpg"
     },
     {
+      "album": "東方雑破祭",
+      "tracks": [
+        "03. Vivit – Chinese Tea Cup"
+      ],
+      "image": "./assets/work/touhou-zappasai.jpg"
+    },
+    {
+      "album": "Sister's #Coda",
+      "tracks": [
+        "04. Vivit – Queen Disappears"
+      ],
+      "image": "./assets/work/sisters-coda.jpg"
+    },
+    {
       "album": "Rumbling Floor",
       "tracks": [
         "02. Vivit – Wailea"
       ],
       "image": "./assets/work/rumbling-floor.jpg"
+    },
+    {
+      "album": "CRYSTAL BLOSSOM",
+      "tracks": [
+        "04. Vivit – Frezen"
+      ],
+      "image": "./assets/work/crystal-blossom.jpg"
+    },
+    {
+      "album": "Miami Beach Dance Anthems, Vol. 2",
+      "tracks": [
+        "13. Bardalimov – Trampoline (Vivit Remix)"
+      ],
+      "image": "./assets/work/miami-beach-dance-anthems-vol2.jpg"
+    },
+    {
+      "album": "Sensual Saxophone Compilation",
+      "tracks": [
+        "02. Vivit – Rio 2016"
+      ],
+      "image": "./assets/work/sensual-saxophone-compilation.jpg"
     },
     {
       "album": "HARDCORE TECHNIX3 -Blue splash-",
