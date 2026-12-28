@@ -745,10 +745,11 @@
             </div>
 
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="制作環境フィルター">
-            <button type="button" data-gear-filter="all" class="tab-btn active font-mono-tech text-xs px-4 py-2 chamfer-sm">All (20)</button>
-            <button type="button" data-gear-filter="system" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">System &amp; HW (4)</button>
-            <button type="button" data-gear-filter="synth" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">Softsynth (7)</button>
+            <button type="button" data-gear-filter="all" class="tab-btn active font-mono-tech text-xs px-4 py-2 chamfer-sm">All (24)</button>
+            <button type="button" data-gear-filter="system" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">System &amp; HW (5)</button>
+            <button type="button" data-gear-filter="synth" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">Softsynth (9)</button>
             <button type="button" data-gear-filter="plugin" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">Plugin (9)</button>
+            <button type="button" data-gear-filter="analyzer" class="tab-btn font-mono-tech text-xs px-4 py-2 chamfer-sm">Analyzer (1)</button>
           </div>
         </div>
 
@@ -1206,13 +1207,16 @@
         { cat: 'system', type: 'DAW', name: 'Cubase' },
         { cat: 'system', type: 'I/F', name: 'Fireface802' },
         { cat: 'system', type: 'Speaker', name: 'MSP5' },
+        { cat: 'system', type: 'Earphones', name: 'EarPods' },
         { cat: 'synth', type: 'Softsynth', name: 'Nexus5' },
         { cat: 'synth', type: 'Softsynth', name: 'Sylenth1' },
         { cat: 'synth', type: 'Softsynth', name: 'Spire' },
         { cat: 'synth', type: 'Softsynth', name: 'Serum2' },
         { cat: 'synth', type: 'Softsynth', name: 'KOMPLETE11', sub: 'Massive / Battery4' },
+        { cat: 'synth', type: 'Softsynth', name: 'Omnisphere2' },
         { cat: 'synth', type: 'Softsynth', name: 'A.N.A2' },
         { cat: 'synth', type: 'Softsynth', name: 'RealGuitar' },
+        { cat: 'synth', type: 'Softsynth', name: 'Xpand!2' },
         { cat: 'plugin', type: 'Plugin // EQ', name: 'PRO-Q4' },
         { cat: 'plugin', type: 'Plugin // Comp', name: 'PRO-C2' },
         { cat: 'plugin', type: 'Plugin // Limiter', name: 'PRO-L2' },
@@ -1221,7 +1225,8 @@
         { cat: 'plugin', type: 'Plugin // FX', name: 'Endless Smile' },
         { cat: 'plugin', type: 'Plugin // Saturator', name: 'Sausage Fattener' },
         { cat: 'plugin', type: 'Plugin // Limiter', name: 'Invisible Limiter' },
-        { cat: 'plugin', type: 'Plugin', name: 'APATT' }
+        { cat: 'plugin', type: 'Plugin', name: 'APATT' },
+        { cat: 'analyzer', type: 'Analyzer', name: 'DIGICheck' }
       ];
 
       const gearGrid = document.getElementById('gear-grid');
