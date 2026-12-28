@@ -442,6 +442,7 @@
         <a href="#/discography" data-route="discography" class="nav-link">02.DISCOGRAPHY</a>
         <a href="#/work" data-route="work" class="nav-link">03.WORK</a>
         <a href="#/links" data-route="links" class="nav-link">04.LINKS</a>
+        <a href="#/contact" data-route="contact" class="nav-link">05.CONTACT</a>
       </nav>
 
       <div class="flex items-center gap-3">
@@ -463,7 +464,8 @@
         <a href="#/profile" data-route="profile" class="mobile-link py-2 border-b border-white/5 text-[var(--muted)] hover:text-white">01. PROFILE</a>
         <a href="#/discography" data-route="discography" class="mobile-link py-2 border-b border-white/5 text-[var(--muted)] hover:text-white">02. DISCOGRAPHY</a>
         <a href="#/work" data-route="work" class="mobile-link py-2 border-b border-white/5 text-[var(--muted)] hover:text-white">03. WORK</a>
-        <a href="#/links" data-route="links" class="mobile-link py-2 text-[var(--muted)] hover:text-white">04. LINKS</a>
+        <a href="#/links" data-route="links" class="mobile-link py-2 border-b border-white/5 text-[var(--muted)] hover:text-white">04. LINKS</a>
+        <a href="#/contact" data-route="contact" class="mobile-link py-2 text-[var(--muted)] hover:text-white">05. CONTACT</a>
       </div>
     </div>
   </header>
@@ -545,6 +547,10 @@
               <a href="#/links" data-route="links" class="gear-card p-3.5 chamfer-sm group">
                 <span class="block font-mono-tech text-[10px] text-[var(--accent)]">04 // Official</span>
                 <span class="font-sub font-bold text-sm text-white group-hover:text-[var(--accent)] transition-colors">Links &amp; SNS →</span>
+              </a>
+              <a href="#/contact" data-route="contact" class="gear-card p-3.5 chamfer-sm group col-span-2">
+                <span class="block font-mono-tech text-[10px] text-[var(--accent)]">05 // Inquiry</span>
+                <span class="font-sub font-bold text-sm text-white group-hover:text-[var(--accent)] transition-colors">Contact →</span>
               </a>
             </div>
           </div>
@@ -867,6 +873,39 @@
         </div>
       </div>
     </section>
+    <!-- ==================== PAGE 05: CONTACT ==================== -->
+    <section id="page-contact" class="page-view py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-10">
+          <div>
+            <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)] mb-2">PAGE // 05</p>
+            <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">Contact</h1>
+          </div>
+          <a href="#/" data-route="home" class="font-mono-tech text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors">← Back to Home</a>
+        </div>
+
+        <div class="panel chamfer p-8 sm:p-14 max-w-2xl space-y-6">
+          <p class="text-sm sm:text-base text-[#d3dce8] leading-relaxed">
+            楽曲制作・リミックス・イベント出演などのご連絡は、下記メールアドレスまでお気軽にお問い合わせください。<br>
+            <span class="text-white font-medium">出来る限り迅速にご対応いたします。</span>
+          </p>
+
+          <div class="border border-white/15 bg-black/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono-tech text-[10px] tracking-[0.25em] text-[var(--muted)] mb-1">Email</p>
+              <a href="mailto:vivit.music@gmail.com" class="font-mono-tech text-base sm:text-lg text-[var(--accent)] hover:underline break-all">
+                vivit.music@gmail.com
+              </a>
+            </div>
+            <button type="button" id="copy-email-btn" class="font-mono-tech text-xs px-4 py-2 border border-white/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors shrink-0">
+              Copy
+            </button>
+          </div>
+
+          <p id="copy-email-status" class="font-mono-tech text-xs text-[var(--accent)] min-h-[1rem]" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="relative z-10 border-t border-white/10 bg-[#040608] py-7">
@@ -883,13 +922,14 @@
   <script>
     (function () {
       // 1. Multi-Page Hash Router + Now Loading Transition
-      const validRoutes = ['home', 'profile', 'discography', 'work', 'links'];
+      const validRoutes = ['home', 'profile', 'discography', 'work', 'links', 'contact'];
       const routeLabels = {
         home: 'Home',
         profile: 'Profile',
         discography: 'Discography',
         work: 'Work',
-        links: 'Links'
+        links: 'Links',
+        contact: 'Contact'
       };
       let currentRoute = null;
       let loadTimerA = null;
@@ -1210,6 +1250,32 @@
           renderGear(f);
         });
       });
+      // 9. Copy Email Button
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyStatus = document.getElementById('copy-email-status');
+      if (copyBtn && copyStatus) {
+        copyBtn.addEventListener('click', function () {
+          const email = 'vivit.music@gmail.com';
+          function done() {
+            copyStatus.textContent = 'メールアドレスをコピーしました。';
+            setTimeout(function () { copyStatus.textContent = ''; }, 2400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+          function fallback() {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      }
     })();
   </script>
 </body>
