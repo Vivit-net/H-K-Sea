@@ -404,6 +404,46 @@
       .marquee-track, .hazard-bar, .led { animation: none; }
       .page-view { animation: none; }
     }
+  
+    /* Shared Release Modal (Work / Discography) */
+    .release-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(3, 5, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .release-modal.open {
+      display: flex;
+    }
+    .release-card {
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+    }
+    .release-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .release-track-list {
+      max-height: 44vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    .release-track-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .release-track-list::-webkit-scrollbar-thumb {
+      background: var(--line-strong);
+      border-radius: 999px;
+    }
+
   </style>
 </head>
 <body data-mode="trance">
@@ -771,7 +811,9 @@
           </span>
         </div>
 
-        <div class="panel chamfer overflow-hidden">
+        <div id="discography-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <div id="discography-wip" class="panel chamfer overflow-hidden">
           <div class="hazard-bar h-2 w-full"></div>
           <div class="p-10 sm:p-16 text-center space-y-5 relative">
             <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)]">Release Archive // Standby</p>
@@ -804,7 +846,7 @@
           </p>
         </div>
 
-        <div id="work-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        <div id="work-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
       </div>
     </section>
 
@@ -901,6 +943,35 @@
       <div>© 2026 Vivit / H-K-Sea</div>
     </div>
   </footer>
+
+    <!-- ==================== SHARED RELEASE MODAL (WORK / DISCOGRAPHY) ==================== -->
+  <div id="release-modal" class="release-modal" role="dialog" aria-modal="true" aria-labelledby="release-modal-title">
+    <div class="panel chamfer w-full max-w-2xl overflow-hidden shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-white/10 bg-black/40">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="release-modal-label" class="font-mono-tech text-[11px] tracking-[0.25em] text-[var(--accent)] uppercase">WORK</span>
+          <span id="release-modal-count" class="font-mono-tech text-[10px] px-2 py-0.5 border border-white/15 text-[var(--muted)]">01 TRACK</span>
+        </div>
+        <button id="release-modal-close" type="button" class="font-mono-tech text-xs px-3 py-1 border border-white/15 text-[var(--muted)] hover:text-white hover:border-[var(--accent)] transition-colors cursor-pointer" aria-label="閉じる">
+          CLOSE ×
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-5 sm:gap-6 items-start">
+        <div class="aspect-square w-full max-w-[240px] mx-auto sm:mx-0 bg-black/60 border border-white/10 overflow-hidden">
+          <img id="release-modal-img" src="" alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="min-w-0 flex flex-col gap-4">
+          <h2 id="release-modal-title" class="font-sub font-bold text-lg sm:text-xl text-white leading-snug break-words"></h2>
+          <div id="release-modal-tracks" class="release-track-list space-y-2 pr-1"></div>
+          <div id="release-modal-link-wrap" class="hidden pt-2 border-t border-white/10">
+            <a id="release-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono-tech text-xs px-4 py-2 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors">
+              RELEASE LINK ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -1634,31 +1705,107 @@
         });
       }
 
-      function renderWorks(items) {
-        const grid = document.getElementById('work-grid');
-        const countEl = document.getElementById('work-count');
-        if (!grid) return;
-        if (countEl) countEl.textContent = String(items.length);
-        grid.innerHTML = items.map(function (item) {
-          const tracksHtml = (item.tracks || []).map(function (t) {
-            return '<p class="text-xs text-[#c7d3e2] leading-snug">' + escapeHtml(t) + '</p>';
+      const releaseModal = document.getElementById('release-modal');
+      const modalImg = document.getElementById('release-modal-img');
+      const modalTitle = document.getElementById('release-modal-title');
+      const modalLabel = document.getElementById('release-modal-label');
+      const modalCount = document.getElementById('release-modal-count');
+      const modalTracks = document.getElementById('release-modal-tracks');
+      const modalLinkWrap = document.getElementById('release-modal-link-wrap');
+      const modalLink = document.getElementById('release-modal-link');
+      const modalClose = document.getElementById('release-modal-close');
+      const releaseStores = { work: [], discography: [] };
+
+      function openReleaseModal(section, index) {
+        const list = releaseStores[section] || [];
+        const item = list[index];
+        if (!item || !releaseModal) return;
+
+        modalLabel.textContent = section === 'discography' ? 'DISCOGRAPHY' : 'WORK';
+        modalTitle.textContent = item.album || '';
+        modalImg.src = item.image || '';
+        modalImg.alt = item.album || '';
+
+        const tracks = Array.isArray(item.tracks) ? item.tracks : [];
+        modalCount.textContent = String(tracks.length).padStart(2, '0') + (tracks.length === 1 ? ' TRACK' : ' TRACKS');
+
+        if (tracks.length > 0) {
+          modalTracks.innerHTML = tracks.map(function (t) {
+            return '<div class="px-3 py-2 bg-white/[0.03] border border-white/10 text-xs sm:text-sm text-[#dce5f0] leading-snug">' + escapeHtml(t) + '</div>';
           }).join('');
-          const linkOpen = item.url
-            ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="block h-full">'
-            : '<div class="h-full">';
-          const linkClose = item.url ? '</a>' : '</div>';
-          return '<article class="gear-card overflow-hidden flex flex-col">'
-            + linkOpen
-            + '<div class="aspect-square bg-black/50 overflow-hidden border-b border-white/10">'
+        } else {
+          modalTracks.innerHTML = '<p class="font-mono-tech text-xs text-[var(--muted)]">トラック情報なし</p>';
+        }
+
+        if (item.url) {
+          modalLink.href = item.url;
+          modalLinkWrap.classList.remove('hidden');
+        } else {
+          modalLink.href = '#';
+          modalLinkWrap.classList.add('hidden');
+        }
+
+        releaseModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeReleaseModal() {
+        if (!releaseModal || !releaseModal.classList.contains('open')) return;
+        releaseModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      if (modalClose) {
+        modalClose.addEventListener('click', closeReleaseModal);
+      }
+      if (releaseModal) {
+        releaseModal.addEventListener('click', function (e) {
+          if (e.target === releaseModal) closeReleaseModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeReleaseModal();
+      });
+
+      function renderReleaseGrid(section, gridId, countId, items) {
+        const grid = document.getElementById(gridId);
+        const countEl = countId ? document.getElementById(countId) : null;
+        if (!grid) return;
+        releaseStores[section] = items;
+        if (countEl) countEl.textContent = String(items.length);
+
+        grid.innerHTML = items.map(function (item, idx) {
+          return '<button type="button" data-release-section="' + section + '" data-release-index="' + idx + '" class="gear-card release-card overflow-hidden flex flex-col">'
+            + '<div class="aspect-square w-full bg-black/50 overflow-hidden border-b border-white/10">'
             + '<img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.album || '') + '" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">'
             + '</div>'
-            + '<div class="p-4 space-y-2">'
-            + '<h2 class="font-sub font-bold text-sm text-white leading-snug">' + escapeHtml(item.album || '') + '</h2>'
-            + '<div class="space-y-1">' + tracksHtml + '</div>'
+            + '<div class="p-3 sm:p-3.5 w-full">'
+            + '<h2 class="font-sub font-bold text-xs sm:text-sm text-white leading-snug line-clamp-2">' + escapeHtml(item.album || '') + '</h2>'
             + '</div>'
-            + linkClose
-            + '</article>';
+            + '</button>';
         }).join('');
+
+        grid.querySelectorAll('[data-release-index]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openReleaseModal(
+              btn.getAttribute('data-release-section'),
+              Number(btn.getAttribute('data-release-index'))
+            );
+          });
+        });
+      }
+
+      function renderWorks(items) {
+        renderReleaseGrid('work', 'work-grid', 'work-count', items);
+      }
+
+      function renderDiscography(items) {
+        const grid = document.getElementById('discography-grid');
+        const wip = document.getElementById('discography-wip');
+        if (!grid || !items || items.length === 0) return;
+        if (wip) wip.classList.add('hidden');
+        grid.classList.remove('hidden');
+        renderReleaseGrid('discography', 'discography-grid', null, items);
       }
 
       fetch('./works.json')
@@ -1672,11 +1819,16 @@
           } else {
             renderWorks(fallbackWorks);
           }
+          if (data && Array.isArray(data.discography) && data.discography.length > 0) {
+            renderDiscography(data.discography);
+          }
         })
         .catch(function () {
           renderWorks(fallbackWorks);
         });
     })();
   </script>
+
+
 </body>
 </html>
