@@ -216,11 +216,16 @@
 
     /* Multi-page view transition */
     .page-view {
-      display: none;
+      display: none !important;
       animation: page-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .page-view.active {
-      display: block;
+      display: block !important;
+    }
+    #page-home.active {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
     }
     @keyframes page-in {
       from { opacity: 0; transform: translateY(14px); }
@@ -472,7 +477,7 @@
 
   <main class="relative z-10 flex-1 pt-16">
     <!-- ==================== PAGE 00: HOME ==================== -->
-    <section id="page-home" class="page-view active relative min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden">
+    <section id="page-home" class="page-view active relative min-h-[calc(100vh-4rem)] overflow-hidden">
       <canvas id="wave-canvas" class="absolute inset-0 w-full h-full opacity-65 pointer-events-none" aria-hidden="true"></canvas>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 py-14 sm:py-20 my-auto">
