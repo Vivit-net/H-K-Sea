@@ -408,6 +408,7 @@
   
     /* Shared Release Modal (Work / Discography) */
     .release-modal {
+      overscroll-behavior: contain;
       position: fixed;
       inset: 0;
       z-index: 90;
@@ -446,6 +447,7 @@
       outline-offset: 2px;
     }
     .release-track-list {
+      overscroll-behavior: contain;
       max-height: 44vh;
       overflow-y: auto;
       scrollbar-width: thin;
@@ -1731,7 +1733,6 @@
       const modalLink = document.getElementById('release-modal-link');
       const modalClose = document.getElementById('release-modal-close');
       const releaseStores = { work: [], discography: [] };
-      let modalCloseTimer = null;
 
       function openReleaseModal(section, index) {
         const list = releaseStores[section] || [];
@@ -1762,23 +1763,12 @@
           modalLinkWrap.classList.add('hidden');
         }
 
-        if (modalCloseTimer) { clearTimeout(modalCloseTimer); modalCloseTimer = null; }
-        const sbWidth = window.innerWidth - document.documentElement.clientWidth;
-        if (sbWidth > 0) {
-          document.body.style.paddingRight = sbWidth + 'px';
-        }
-        document.body.style.overflow = 'hidden';
         releaseModal.classList.add('open');
       }
 
       function closeReleaseModal() {
         if (!releaseModal || !releaseModal.classList.contains('open')) return;
         releaseModal.classList.remove('open');
-        if (modalCloseTimer) clearTimeout(modalCloseTimer);
-        modalCloseTimer = setTimeout(function () {
-          document.body.style.overflow = '';
-          document.body.style.paddingRight = '';
-        }, 210);
       }
 
       if (modalClose) {
