@@ -1,4 +1,147 @@
 {
   "discography": [],
-  "work": []
+  "work": [
+    {
+      "album": "LTM – Binita (TMM048)",
+      "tracks": [
+        "05. LTM – Binita (Vivit Remix)",
+        "06. LTM – Binita (Vivit Radio Edit)"
+      ],
+      "image": "./assets/work/ltm-binita.jpg"
+    },
+    {
+      "album": "Sublitrance – Dimensionale (TMM045)",
+      "tracks": [
+        "06. Sublitrance – Dimensionale (S.Rapid Remix)"
+      ],
+      "image": "./assets/work/sublitrance-dimensionale.jpg"
+    },
+    {
+      "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
+      "tracks": [
+        "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
+      ],
+      "image": "./assets/work/chuvstvami-remixes-ep.jpg"
+    },
+    {
+      "album": "東方雑破月",
+      "tracks": [
+        "03. Vivit – A Dream'1000"
+      ],
+      "image": "./assets/work/touhou-zappagetsu.jpg"
+    },
+    {
+      "album": "東方雑破祭",
+      "tracks": [
+        "03. Vivit – Chinese Tea Cup"
+      ],
+      "image": "./assets/work/touhou-zappasai.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX 伍 -錦上添花-",
+      "tracks": [
+        "03. Vivit – Kiyomizu-JP"
+      ],
+      "image": "./assets/work/hardcore-technix-5.jpg"
+    },
+    {
+      "album": "Dive into Virtual World!!",
+      "tracks": [
+        "04. Vivit – Nano Guardian"
+      ],
+      "image": "./assets/work/dive-into-virtual-world.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX 4 -Halloween Wonderland-",
+      "tracks": [
+        "04. Vivit – Trickland"
+      ],
+      "image": "./assets/work/hardcore-technix-4.jpg"
+    },
+    {
+      "album": "Rumbling Floor",
+      "tracks": [
+        "02. Vivit – Wailea"
+      ],
+      "image": "./assets/work/rumbling-floor.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX3 -Blue splash-",
+      "tracks": [
+        "02. Vivit – Rio 2016"
+      ],
+      "image": "./assets/work/hardcore-technix-3.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX2 -GENOCIDE-",
+      "tracks": [
+        "08. Vivit – Diablo"
+      ],
+      "image": "./assets/work/hardcore-technix-2.jpg"
+    },
+    {
+      "album": "THE APRIL RELEASES 2016",
+      "tracks": [
+        "11. Vivit – Syuri (Original Mix)"
+      ],
+      "image": "./assets/work/the-april-releases-2016.jpg"
+    },
+    {
+      "album": "EDM COOKiNG STUDiO",
+      "tracks": [
+        "04. Vivit – Japanese food"
+      ],
+      "image": "./assets/work/edm-cooking-studio.jpg"
+    },
+    {
+      "album": "HARDCORE TECHNIX",
+      "tracks": [
+        "02. Vivit – Lost Summer"
+      ],
+      "image": "./assets/work/hardcore-technix.jpg"
+    },
+    {
+      "album": "山崎MAXスピード ver.DOWNHILL",
+      "tracks": [
+        "02. Vivit – Dive Driver",
+        "06. TadashiYamamoto – Road (Vivit Remix)"
+      ],
+      "image": "./assets/work/mazz-cd-omote.jpg"
+    },
+    {
+      "album": "The pretty girls",
+      "tracks": [
+        "04. Vivit – Love Daughter (O・TE・N・BA)"
+      ],
+      "image": "./assets/work/the-pretty-girls.jpg"
+    },
+    {
+      "album": "Throbbing Hearts",
+      "tracks": [
+        "08. Vivit – Paradise Beats"
+      ],
+      "image": "./assets/work/throbbing-hearts.jpg"
+    },
+    {
+      "album": "EDM COOKiNG STUDiO",
+      "tracks": [
+        "02. Vivit – Fried Rice"
+      ],
+      "image": "./assets/work/edm-cooking-studio-alt.jpg"
+    },
+    {
+      "album": "Artist Collections Vol.4",
+      "tracks": [
+        "04. Vivit – Atria"
+      ],
+      "image": "./assets/work/artist-collections-vol4.jpg"
+    },
+    {
+      "album": "ヒゲオヤジ (sbfr0057)",
+      "tracks": [
+        "01. Vivit – The Ground BGM (8Bit Hardcore)"
+      ],
+      "image": "./assets/work/sbfr0057.jpg"
+    }
+  ]
 }

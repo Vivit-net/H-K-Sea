@@ -541,7 +541,7 @@
                 <span class="font-sub font-bold text-sm text-white group-hover:text-[var(--accent)] transition-colors">Discography →</span>
               </a>
               <a href="#/work" data-route="work" class="gear-card p-3.5 chamfer-sm group">
-                <span class="block font-mono-tech text-[10px] text-[var(--muted)]">03 // Doujin &amp; Commercial (WIP)</span>
+                <span class="block font-mono-tech text-[10px] text-[var(--accent)]">03 // Doujin &amp; Commercial</span>
                 <span class="font-sub font-bold text-sm text-white group-hover:text-[var(--accent)] transition-colors">Work →</span>
               </a>
               <a href="#/links" data-route="links" class="gear-card p-3.5 chamfer-sm group">
@@ -799,30 +799,12 @@
             <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)] mb-2">PAGE // 03</p>
             <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">Work</h1>
           </div>
-          <span class="font-mono-tech text-xs px-3 py-1 border border-white/15 text-[var(--muted)]">
-            工事中 / Under Construction
-          </span>
+          <p class="font-mono-tech text-xs text-[var(--muted)]">
+            <span id="work-count">20</span> Releases
+          </p>
         </div>
 
-        <div class="panel chamfer overflow-hidden">
-          <div class="hazard-bar h-2 w-full"></div>
-          <div class="p-10 sm:p-16 text-center space-y-5">
-            <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)]">Doujin &amp; Commercial // Standby</p>
-            <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-wider">工事中</h2>
-            <p class="text-sm sm:text-base text-[#b9c6d6] max-w-lg mx-auto leading-relaxed">
-              同人作品・商業用作品の公開ページ。準備が整い次第、順次追加予定。
-            </p>
-            <div class="max-w-xs mx-auto h-1 bg-white/10 overflow-hidden mt-2">
-              <div class="h-full w-1/4 bg-[var(--accent)]"></div>
-            </div>
-            <div class="pt-4">
-              <a href="#/" data-route="home" class="inline-flex items-center gap-2 font-mono-tech text-xs px-5 py-2.5 border border-white/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
-                ← Home へ戻る
-              </a>
-            </div>
-          </div>
-          <div class="hazard-bar h-2 w-full"></div>
-        </div>
+        <div id="work-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
       </div>
     </section>
 
@@ -1281,6 +1263,200 @@
           }
         });
       }
+      // 10. Work Grid Loader (reads works.json on GitHub Pages, falls back offline)
+      const fallbackWorks = [
+        {
+                "album": "LTM – Binita (TMM048)",
+                "tracks": [
+                        "05. LTM – Binita (Vivit Remix)",
+                        "06. LTM – Binita (Vivit Radio Edit)"
+                ],
+                "image": "./assets/work/ltm-binita.jpg"
+        },
+        {
+                "album": "Sublitrance – Dimensionale (TMM045)",
+                "tracks": [
+                        "06. Sublitrance – Dimensionale (S.Rapid Remix)"
+                ],
+                "image": "./assets/work/sublitrance-dimensionale.jpg"
+        },
+        {
+                "album": "Tanya Galay – CHUVSTVAMI... (Remixes EP)",
+                "tracks": [
+                        "02. Tanya Galay – Chuvstvami… (Vivit Remix)"
+                ],
+                "image": "./assets/work/chuvstvami-remixes-ep.jpg"
+        },
+        {
+                "album": "東方雑破月",
+                "tracks": [
+                        "03. Vivit – A Dream'1000"
+                ],
+                "image": "./assets/work/touhou-zappagetsu.jpg"
+        },
+        {
+                "album": "東方雑破祭",
+                "tracks": [
+                        "03. Vivit – Chinese Tea Cup"
+                ],
+                "image": "./assets/work/touhou-zappasai.jpg"
+        },
+        {
+                "album": "HARDCORE TECHNIX 伍 -錦上添花-",
+                "tracks": [
+                        "03. Vivit – Kiyomizu-JP"
+                ],
+                "image": "./assets/work/hardcore-technix-5.jpg"
+        },
+        {
+                "album": "Dive into Virtual World!!",
+                "tracks": [
+                        "04. Vivit – Nano Guardian"
+                ],
+                "image": "./assets/work/dive-into-virtual-world.jpg"
+        },
+        {
+                "album": "HARDCORE TECHNIX 4 -Halloween Wonderland-",
+                "tracks": [
+                        "04. Vivit – Trickland"
+                ],
+                "image": "./assets/work/hardcore-technix-4.jpg"
+        },
+        {
+                "album": "Rumbling Floor",
+                "tracks": [
+                        "02. Vivit – Wailea"
+                ],
+                "image": "./assets/work/rumbling-floor.jpg"
+        },
+        {
+                "album": "HARDCORE TECHNIX3 -Blue splash-",
+                "tracks": [
+                        "02. Vivit – Rio 2016"
+                ],
+                "image": "./assets/work/hardcore-technix-3.jpg"
+        },
+        {
+                "album": "HARDCORE TECHNIX2 -GENOCIDE-",
+                "tracks": [
+                        "08. Vivit – Diablo"
+                ],
+                "image": "./assets/work/hardcore-technix-2.jpg"
+        },
+        {
+                "album": "THE APRIL RELEASES 2016",
+                "tracks": [
+                        "11. Vivit – Syuri (Original Mix)"
+                ],
+                "image": "./assets/work/the-april-releases-2016.jpg"
+        },
+        {
+                "album": "EDM COOKiNG STUDiO",
+                "tracks": [
+                        "04. Vivit – Japanese food"
+                ],
+                "image": "./assets/work/edm-cooking-studio.jpg"
+        },
+        {
+                "album": "HARDCORE TECHNIX",
+                "tracks": [
+                        "02. Vivit – Lost Summer"
+                ],
+                "image": "./assets/work/hardcore-technix.jpg"
+        },
+        {
+                "album": "山崎MAXスピード ver.DOWNHILL",
+                "tracks": [
+                        "02. Vivit – Dive Driver",
+                        "06. TadashiYamamoto – Road (Vivit Remix)"
+                ],
+                "image": "./assets/work/mazz-cd-omote.jpg"
+        },
+        {
+                "album": "The pretty girls",
+                "tracks": [
+                        "04. Vivit – Love Daughter (O・TE・N・BA)"
+                ],
+                "image": "./assets/work/the-pretty-girls.jpg"
+        },
+        {
+                "album": "Throbbing Hearts",
+                "tracks": [
+                        "08. Vivit – Paradise Beats"
+                ],
+                "image": "./assets/work/throbbing-hearts.jpg"
+        },
+        {
+                "album": "EDM COOKiNG STUDiO",
+                "tracks": [
+                        "02. Vivit – Fried Rice"
+                ],
+                "image": "./assets/work/edm-cooking-studio-alt.jpg"
+        },
+        {
+                "album": "Artist Collections Vol.4",
+                "tracks": [
+                        "04. Vivit – Atria"
+                ],
+                "image": "./assets/work/artist-collections-vol4.jpg"
+        },
+        {
+                "album": "ヒゲオヤジ (sbfr0057)",
+                "tracks": [
+                        "01. Vivit – The Ground BGM (8Bit Hardcore)"
+                ],
+                "image": "./assets/work/sbfr0057.jpg"
+        }
+];
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function renderWorks(items) {
+        const grid = document.getElementById('work-grid');
+        const countEl = document.getElementById('work-count');
+        if (!grid) return;
+        if (countEl) countEl.textContent = String(items.length);
+        grid.innerHTML = items.map(function (item) {
+          const tracksHtml = (item.tracks || []).map(function (t) {
+            return '<p class="text-xs text-[#c7d3e2] leading-snug">' + escapeHtml(t) + '</p>';
+          }).join('');
+          const linkOpen = item.url
+            ? '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="block h-full">'
+            : '<div class="h-full">';
+          const linkClose = item.url ? '</a>' : '</div>';
+          return '<article class="gear-card overflow-hidden flex flex-col">'
+            + linkOpen
+            + '<div class="aspect-square bg-black/50 overflow-hidden border-b border-white/10">'
+            + '<img src="' + escapeHtml(item.image || '') + '" alt="' + escapeHtml(item.album || '') + '" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">'
+            + '</div>'
+            + '<div class="p-4 space-y-2">'
+            + '<h2 class="font-sub font-bold text-sm text-white leading-snug">' + escapeHtml(item.album || '') + '</h2>'
+            + '<div class="space-y-1">' + tracksHtml + '</div>'
+            + '</div>'
+            + linkClose
+            + '</article>';
+        }).join('');
+      }
+
+      fetch('./works.json')
+        .then(function (res) {
+          if (!res.ok) throw new Error('fetch failed');
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && Array.isArray(data.work) && data.work.length > 0) {
+            renderWorks(data.work);
+          } else {
+            renderWorks(fallbackWorks);
+          }
+        })
+        .catch(function () {
+          renderWorks(fallbackWorks);
+        });
     })();
   </script>
 </body>
