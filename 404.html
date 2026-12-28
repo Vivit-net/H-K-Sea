@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>H-K-Sea</title>
+  <script>
+    (function () {
+      var base = '/H-K-Sea';
+      var path = window.location.pathname;
+      if (path.indexOf(base) === 0) {
+        var route = path.slice(base.length).replace(/\/+$/, '');
+        var target = base + '/?p=' + encodeURIComponent(route || '/');
+        if (window.location.search) {
+          target += '&q=' + encodeURIComponent(window.location.search.slice(1));
+        }
+        window.location.replace(target + window.location.hash);
+      } else {
+        window.location.replace('/?p=' + encodeURIComponent(path || '/'));
+      }
+    })();
+  </script>
+</head>
+<body style="background:#05070a;color:#edf3f9;font-family:sans-serif;padding:2rem;">
+  <p>Redirecting to H-K-Sea...</p>
+</body>
+</html>
