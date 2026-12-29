@@ -818,34 +818,30 @@
     <!-- ==================== PAGE 02: DISCOGRAPHY ==================== -->
     <section id="page-discography" class="page-view py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6 mb-8">
           <div>
             <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)] mb-2">PAGE // 02</p>
             <h1 class="font-display font-black text-3xl sm:text-5xl tracking-tight text-white">Discography</h1>
           </div>
-          <span class="font-mono-tech text-xs px-3 py-1 border border-white/15 text-[var(--muted)]">
-            工事中 / Under Construction
-          </span>
+          <p class="font-mono-tech text-xs text-[var(--muted)]">
+            <span id="discography-count">4</span> Items
+          </p>
         </div>
 
-        <div id="discography-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+        <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Discographyカテゴリ">
+          <button type="button" data-disco-filter="music" class="filter-btn active font-mono-tech text-xs px-4 py-2 border border-white/15 text-[var(--muted)] hover:text-white transition-colors">
+            Music
+          </button>
+          <button type="button" data-disco-filter="software" class="filter-btn font-mono-tech text-xs px-4 py-2 border border-white/15 text-[var(--muted)] hover:text-white transition-colors">
+            Software
+          </button>
+        </div>
 
-        <div id="discography-wip" class="panel chamfer overflow-hidden">
-          <div class="hazard-bar h-2 w-full"></div>
-          <div class="p-10 sm:p-16 text-center space-y-5 relative">
-            <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)]">Release Archive // Standby</p>
-            <h2 class="font-display font-black text-3xl sm:text-5xl text-white tracking-wider">工事中</h2>
-            <p class="text-sm sm:text-base text-[#b9c6d6] max-w-lg mx-auto leading-relaxed">
-              Vivit / S.Rapid 名義の音楽リリースやソフト系の制作物をまとめて公開予定。<br class="hidden sm:inline">
-              <span class="font-mono-tech text-xs text-[var(--muted)]">works.json</span> を書き換えるだけで更新できる構成で準備中。
-            </p>
-            <div class="pt-4">
-              <a href="/H-K-Sea/" data-route="home" class="inline-flex items-center gap-2 font-mono-tech text-xs px-5 py-2.5 border border-white/25 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
-                ← Home へ戻る
-              </a>
-            </div>
-          </div>
-          <div class="hazard-bar h-2 w-full"></div>
+        <div id="discography-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+        <div id="discography-empty" class="hidden panel chamfer p-10 sm:p-14 text-center space-y-3">
+          <p class="font-mono-tech text-xs tracking-[0.3em] text-[var(--accent)]">COMING SOON</p>
+          <p class="text-sm sm:text-base text-[#b9c6d6]">このカテゴリは準備中。</p>
         </div>
       </div>
     </section>
@@ -1865,14 +1861,81 @@
         renderReleaseGrid('work', 'work-grid', 'work-count', items);
       }
 
-      function renderDiscography(items) {
-        const grid = document.getElementById('discography-grid');
-        const wip = document.getElementById('discography-wip');
-        if (!grid || !items || items.length === 0) return;
-        if (wip) wip.classList.add('hidden');
-        grid.classList.remove('hidden');
-        renderReleaseGrid('discography', 'discography-grid', null, items);
+const fallbackDiscography = [
+      {
+            "album": "H-K-Sea Remixes Vol.1",
+            "category": "music",
+            "tracks": [],
+            "image": "./assets/discography/hksea-remixes-vol1.jpg"
+      },
+      {
+            "album": "RMS -7",
+            "category": "music",
+            "tracks": [],
+            "image": "./assets/discography/rms-7.png"
+      },
+      {
+            "album": "Memories No.1",
+            "category": "music",
+            "tracks": [],
+            "image": "./assets/discography/memories-no1.jpg"
+      },
+      {
+            "album": "I'm limit",
+            "category": "music",
+            "tracks": [
+                  "01. Intro-HKCDR-0002",
+                  "02. New Smile",
+                  "03. Fried Rice",
+                  "04. Secret Island",
+                  "05. Witch Merry",
+                  "06. Atria (Mini update)",
+                  "07. No Cloud (Extended Mix)",
+                  "08. Popcorn Festa",
+                  "09. Trap Girl",
+                  "10. Ryukyu(ganemesREMIX)"
+            ],
+            "image": "./assets/discography/im-limit.jpg"
       }
+];
+      let allDiscography = [];
+      let currentDiscoFilter = 'music';
+
+      function renderDiscography(items) {
+        allDiscography = Array.isArray(items) ? items : [];
+        applyDiscoFilter(currentDiscoFilter);
+      }
+
+      function applyDiscoFilter(filter) {
+        currentDiscoFilter = filter;
+        const grid = document.getElementById('discography-grid');
+        const empty = document.getElementById('discography-empty');
+        const countEl = document.getElementById('discography-count');
+        const filtered = allDiscography.filter(function (item) {
+          return (item.category || 'music') === filter;
+        });
+        if (countEl) countEl.textContent = String(filtered.length);
+        if (!grid) return;
+
+        if (filtered.length === 0) {
+          grid.classList.add('hidden');
+          grid.innerHTML = '';
+          if (empty) empty.classList.remove('hidden');
+          return;
+        }
+        if (empty) empty.classList.add('hidden');
+        grid.classList.remove('hidden');
+        renderReleaseGrid('discography', 'discography-grid', 'discography-count', filtered);
+      }
+
+      document.querySelectorAll('[data-disco-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const f = btn.getAttribute('data-disco-filter');
+          document.querySelectorAll('[data-disco-filter]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyDiscoFilter(f);
+        });
+      });
 
       fetch((window.location.protocol !== 'file:' && window.location.pathname.indexOf('/H-K-Sea') === 0) ? '/H-K-Sea/works.json' : './works.json')
         .then(function (res) {
@@ -1887,10 +1950,13 @@
           }
           if (data && Array.isArray(data.discography) && data.discography.length > 0) {
             renderDiscography(data.discography);
+          } else {
+            renderDiscography(fallbackDiscography);
           }
         })
         .catch(function () {
           renderWorks(fallbackWorks);
+          renderDiscography(fallbackDiscography);
         });
     })();
   </script>

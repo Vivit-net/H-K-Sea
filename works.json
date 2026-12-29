@@ -1,5 +1,41 @@
 {
-  "discography": [],
+  "discography": [
+    {
+      "album": "H-K-Sea Remixes Vol.1",
+      "category": "music",
+      "tracks": [],
+      "image": "./assets/discography/hksea-remixes-vol1.jpg"
+    },
+    {
+      "album": "RMS -7",
+      "category": "music",
+      "tracks": [],
+      "image": "./assets/discography/rms-7.png"
+    },
+    {
+      "album": "Memories No.1",
+      "category": "music",
+      "tracks": [],
+      "image": "./assets/discography/memories-no1.jpg"
+    },
+    {
+      "album": "I'm limit",
+      "category": "music",
+      "tracks": [
+        "01. Intro-HKCDR-0002",
+        "02. New Smile",
+        "03. Fried Rice",
+        "04. Secret Island",
+        "05. Witch Merry",
+        "06. Atria (Mini update)",
+        "07. No Cloud (Extended Mix)",
+        "08. Popcorn Festa",
+        "09. Trap Girl",
+        "10. Ryukyu(ganemesREMIX)"
+      ],
+      "image": "./assets/discography/im-limit.jpg"
+    }
+  ],
   "work": [
     {
       "album": "HARDCORE TECHNIX 17 -Banging!!!-",
