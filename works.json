@@ -1,39 +1,278 @@
 {
   "discography": [
     {
+      "album": "December",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - December"
+      ],
+      "image": "./assets/discography/december.jpg"
+    },
+    {
+      "album": "Zero Clock",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Zero Clock"
+      ],
+      "image": "./assets/discography/zero-clock.jpg"
+    },
+    {
+      "album": "Mind Computer feat. S.Rapid",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Mind Computer feat. S.Rapid"
+      ],
+      "image": "./assets/discography/mind-computer.jpg"
+    },
+    {
+      "album": "Samurai-JP",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Samurai-JP"
+      ],
+      "image": "./assets/discography/samurai-jp.jpg"
+    },
+    {
+      "album": "Turning Point",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Turning Point"
+      ],
+      "image": "./assets/discography/turning-point.jpg"
+    },
+    {
+      "album": "Lake Distance",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Lake Distance"
+      ],
+      "image": "./assets/discography/lake-distance.png"
+    },
+    {
+      "album": "Racer Donker",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Racer Donker"
+      ],
+      "image": "./assets/discography/racer-donker.jpg"
+    },
+    {
+      "album": "サクラリンカ",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - サクラリンカ"
+      ],
+      "image": "./assets/discography/sakuralinka.jpg"
+    },
+    {
+      "album": "Kicking Party",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Kicking Party"
+      ],
+      "image": "./assets/discography/kicking-party.jpg"
+    },
+    {
+      "album": "Big Voyage",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Big Voyage"
+      ],
+      "image": "./assets/discography/big-voyage.jpg"
+    },
+    {
+      "album": "Neon Wave Fusion",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - White Happy Joker",
+        "02. Vivit - Triplex Gate",
+        "03. Vivit - Defoliation (Hardcore Mix)",
+        "04. Vivit - Kiyomizu-JP",
+        "05. Vivit - Johannesburg",
+        "06. Vivit - Devils Sanctuary",
+        "07. Vivit - Island Blue (Hardcore Mix)",
+        "08. Vivit - Virtual Elements",
+        "09. Vivit - Lanh Trance Boost",
+        "10. Vivit - To Be Continued"
+      ],
+      "image": "./assets/discography/neon-wave-fusion.jpg"
+    },
+    {
+      "album": "Avalanche",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Avalanche"
+      ],
+      "image": "./assets/discography/avalanche.jpg"
+    },
+    {
+      "album": "Next Step",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Next Step"
+      ],
+      "image": "./assets/discography/next-step.jpg"
+    },
+    {
+      "album": "Reiwa (令和)",
+      "category": "music",
+      "tracks": [
+        "01. Vivit vs S.Rapid - Reiwa",
+        "02. S.Rapid - Todoroki-JP (Vivit Remix)",
+        "03. Vivit - Funabashi-JP (S.Rapid Remix)"
+      ],
+      "image": "./assets/discography/reiwa.jpg"
+    },
+    {
+      "album": "Cyberize Trance City",
+      "category": "music",
+      "tracks": [
+        "01. Vivit feat. Kyoko Iizuka - Searchlight",
+        "02. Vivit - Tokyo 2020 (To Japanese)",
+        "03. Vivit - Clematis (CTC Mix)",
+        "04. Vivit - Origin Regression",
+        "05. Vivit - Kristallstein",
+        "06. Vivit - Got Stage",
+        "07. Vivit - The Ocean Floor (Progressive Trance Edit)",
+        "08. Vivit - Funabashi-JP",
+        "09. Vivit - La fin",
+        "10. Vivit feat. Kyoko Iizuka - Searchlight (Off Vocal)"
+      ],
+      "image": "./assets/discography/cyberize-trance-city.jpg"
+    },
+    {
+      "album": "World Song Reprint",
+      "category": "music",
+      "tracks": [
+        "01. Vivit feat. 初音ミク - Sea☆Ris",
+        "02. DJ 704 feat. IA - コロブチカ (EDM Remix)",
+        "03. Uru - アルプス一万尺",
+        "04. 俊太 - きらきら星 ~Twinkle Twinkle Little Star~",
+        "05. MONKeY - vodkalinka",
+        "06. Vivit - Doll Festival",
+        "07. Comfort Station - Maple Beat feat. あねしし",
+        "08. X-END - Elegy",
+        "09. ZAPPA - Glory and Hardest",
+        "10. S.Rapid - Railway Singing (Japanese Train)"
+      ],
+      "image": "./assets/discography/world-song-reprint.jpg"
+    },
+    {
+      "album": "Special Train Floor",
+      "category": "music",
+      "tracks": [
+        "01. S.Rapid feat. 和葉 - FLANGE",
+        "02. S.Rapid - Sky Floor",
+        "03. S.Rapid - Flying Cannon (STF Mix)",
+        "04. S.Rapid - Grimoire",
+        "05. S.Rapid - Overheat",
+        "06. S.Rapid - Sugar",
+        "07. S.Rapid - Todoroki-JP",
+        "08. S.Rapid - Dreamliner",
+        "09. S.Rapid - Voicing Vs Voice",
+        "10. S.Rapid feat. 和葉 - FLANGE (off vocal)"
+      ],
+      "image": "./assets/discography/special-train-floor.jpg"
+    },
+    {
+      "album": "Classic Beat Collection",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Low Pavane",
+        "02. ZAPPA - ザッパのノットメヌエット",
+        "03. BBBox - WXIII",
+        "04. film - Invitation to Poulenc",
+        "05. Comfort Station - ポケットの中のくるみ割り人形行進曲",
+        "06. Flexylica - Beyond The Sadness",
+        "07. X-END - alma",
+        "08. Uru - moon light sonata 2nd movement",
+        "09. MONKeY - prayer",
+        "10. S.Rapid - Carmina Burana"
+      ],
+      "image": "./assets/discography/classic-beat-collection.jpg"
+    },
+    {
+      "album": "White Note",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Princess Mermaid",
+        "02. Vivit - Pohon Pohon Palem",
+        "03. Vivit - Flight Number",
+        "04. Vivit - Rio 2016",
+        "05. Vivit - Nadeshiko-JP",
+        "06. Vivit - Magnitude",
+        "07. Vivit - Hope of Hestia",
+        "08. Vivit - Globe Rotation",
+        "09. Vivit - Last Night",
+        "10. Vivit - China Express(ガネメ・リリィRemix)"
+      ],
+      "image": "./assets/discography/white-note.jpg"
+    },
+    {
       "album": "H-K-Sea Remixes Vol.1",
       "category": "music",
-      "tracks": [],
+      "tracks": [
+        "01. Vivit - China Express (MONKeY's accelerator Remix)",
+        "02. MONKeY - KillerBass,KillerBeats (Vivit Remix)",
+        "03. Vivit - New Chitose Airport -Loneliness Journey REMIX- by ZAPPA",
+        "04. ZAPPA - RASHOMON (Vivit Remix)",
+        "05. Vivit - Secret Island (S.Rapid Remix)",
+        "06. S.Rapid - Overheat (Vivit Remix)",
+        "07. S.Rapid - Sky Floor (ガネメRemix)",
+        "08. ガネメ - Colorful Candy (Vivit Remix)"
+      ],
       "image": "./assets/discography/hksea-remixes-vol1.jpg"
     },
     {
       "album": "RMS -7",
       "category": "music",
-      "tracks": [],
+      "tracks": [
+        "01. Vivit - Intro-HKCDR-0003",
+        "02. Vivit - Sandy Beach Park",
+        "03. S.Rapid - Overheat",
+        "04. Vivit - Rainey☆Rainey",
+        "05. Vivit - Yatsuhashi-JP",
+        "06. Vivit vs S.Rapid - Defeat's Revival",
+        "07. Vivit - Fake String",
+        "08. Vivit - Lost Summer",
+        "09. Vivit - Okinawa",
+        "10. Vivit - Popcorn Festa(ガネメRemix)"
+      ],
       "image": "./assets/discography/rms-7.png"
-    },
-    {
-      "album": "Memories No.1",
-      "category": "music",
-      "tracks": [],
-      "image": "./assets/discography/memories-no1.jpg"
     },
     {
       "album": "I'm limit",
       "category": "music",
       "tracks": [
-        "01. Intro-HKCDR-0002",
-        "02. New Smile",
-        "03. Fried Rice",
-        "04. Secret Island",
-        "05. Witch Merry",
-        "06. Atria (Mini update)",
-        "07. No Cloud (Extended Mix)",
-        "08. Popcorn Festa",
-        "09. Trap Girl",
-        "10. Ryukyu(ganemesREMIX)"
+        "01. Vivit - Intro-HKCDR-0002",
+        "02. Vivit - New Smile",
+        "03. Vivit - Fried Rice",
+        "04. Vivit - Secret Island",
+        "05. Vivit - Witch Merry",
+        "06. Vivit - Atria (Mini update)",
+        "07. Vivit - No Cloud (Extended Mix)",
+        "08. Vivit - Popcorn Festa",
+        "09. Vivit - Trap Girl",
+        "10. Vivit - Ryukyu(ganemesREMIX)"
       ],
       "image": "./assets/discography/im-limit.jpg"
+    },
+    {
+      "album": "Memories No.1",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Intro-HKCDR-0001",
+        "02. Vivit - Buyo",
+        "03. Vivit - Discovery",
+        "04. Vivit - Coronaria",
+        "05. Vivit - Ryukyu",
+        "06. Vivit - Rose (No.1 Edit)",
+        "07. Vivit - Aromatherapy",
+        "08. Vivit - Sakura Innocence",
+        "09. Vivit vs DJ 餃子 - JUST BREAK",
+        "10. Vivit feat. 初音ミク - Love Cheer"
+      ],
+      "image": "./assets/discography/memories-no1.jpg"
     }
   ],
   "work": [
