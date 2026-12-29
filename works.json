@@ -1,12 +1,194 @@
 {
   "discography": [
     {
+      "album": "Battle Kick",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Battle Kick",
+        "02. Vivit - In My Hands"
+      ],
+      "image": "./assets/discography/battle-kick.webp"
+    },
+    {
+      "album": "Xserica",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Xserica",
+        "02. Vivit - Crystal Tuning"
+      ],
+      "image": "./assets/discography/xserica.webp"
+    },
+    {
+      "album": "Blue Ocean View",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Blue Ocean View",
+        "02. Vivit - Seven Filum"
+      ],
+      "image": "./assets/discography/blue-ocean-view.webp"
+    },
+    {
+      "album": "Yorokobi",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Yorokobi"
+      ],
+      "image": "./assets/discography/yorokobi.webp"
+    },
+    {
+      "album": "可愛くてごめん feat. かぴ (Vivit Remix)",
+      "category": "music",
+      "tracks": [
+        "01. HoneyWorks - 可愛くてごめん feat. かぴ (Vivit Remix)"
+      ],
+      "image": "./assets/discography/kawaikutegomen-remix.webp"
+    },
+    {
+      "album": "Hello Together",
+      "category": "music",
+      "tracks": [
+        "01. Vivit vs DJ 餃子 - Hello Together"
+      ],
+      "image": "./assets/discography/hello-together.webp"
+    },
+    {
+      "album": "Overcame",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Overcame"
+      ],
+      "image": "./assets/discography/overcame.webp"
+    },
+    {
+      "album": "Days Living Noise",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Mornig Time",
+        "02. Vivit - Asakusa-JP",
+        "03. Vivit - Raincoat",
+        "04. Vivit - Commute",
+        "05. Vivit - Oyasumi"
+      ],
+      "image": "./assets/discography/days-living-noise.webp"
+    },
+    {
+      "album": "Family feat. 初音ミク",
+      "category": "music",
+      "tracks": [
+        "01. Vivit feat. 初音ミク - Family"
+      ],
+      "image": "./assets/discography/family.webp"
+    },
+    {
+      "album": "Liquid Shine Eyes",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Moonlight",
+        "02. Vivit - Ceres",
+        "03. Vivit - Xenoglossia",
+        "04. Vivit - Tasogare-JP",
+        "05. Vivit - Osiris",
+        "06. Vivit - Fake Pick",
+        "07. Vivit - Piano Heykens",
+        "08. Vivit - United Of Love",
+        "09. Vivit - Hibiscus",
+        "10. Vivit - Finale"
+      ],
+      "image": "./assets/discography/liquid-shine-eyes.jpg"
+    },
+    {
+      "album": "Cross Rush",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Cross Rush"
+      ],
+      "image": "./assets/discography/cross-rush.webp"
+    },
+    {
+      "album": "Attractive Sunset",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Attractive Sunset"
+      ],
+      "image": "./assets/discography/attractive-sunset.jpg"
+    },
+    {
+      "album": "Black Eyes",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Black Eyes"
+      ],
+      "image": "./assets/discography/black-eyes.webp"
+    },
+    {
+      "album": "Gimmick",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Gimmick"
+      ],
+      "image": "./assets/discography/gimmick.jpg"
+    },
+    {
+      "album": "Judgement",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Judgement"
+      ],
+      "image": "./assets/discography/judgement.webp"
+    },
+    {
+      "album": "Floating",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Emerald Green (Original Mix)",
+        "02. Vivit - Forest (Original Mix)"
+      ],
+      "image": "./assets/discography/floating.jpg"
+    },
+    {
+      "album": "Waterway",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Waterway"
+      ],
+      "image": "./assets/discography/waterway.webp"
+    },
+    {
+      "album": "Another Day",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Another Day (Original Mix)",
+        "02. Vivit - Another Day (Radio Edit)",
+        "03. Vivit - Another Day (Bibhu Prasad Samantray Remix)",
+        "04. Vivit - Another Day (Bibhu Prasad Samantray Radio Edit)",
+        "05. Vivit - Another Day (Michael Masdix Remix)",
+        "06. Vivit - Another Day (Michael Masdix Radio Edit)"
+      ],
+      "image": "./assets/discography/another-day.jpg"
+    },
+    {
+      "album": "Ultra Champagne",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Ultra Champagne (Original Mix)"
+      ],
+      "image": "./assets/discography/ultra-champagne.jpg"
+    },
+    {
       "album": "December",
       "category": "music",
       "tracks": [
         "01. Vivit - December"
       ],
       "image": "./assets/discography/december.jpg"
+    },
+    {
+      "album": "H(・K・)D",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - H-K-D (Original Mix)"
+      ],
+      "image": "./assets/discography/hkd.jpg"
     },
     {
       "album": "Zero Clock",
@@ -31,6 +213,14 @@
         "01. Vivit - Samurai-JP"
       ],
       "image": "./assets/discography/samurai-jp.jpg"
+    },
+    {
+      "album": "Japan Station",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Japan Station"
+      ],
+      "image": "./assets/discography/japan-station.jpg"
     },
     {
       "album": "Turning Point",
@@ -114,6 +304,17 @@
       "image": "./assets/discography/next-step.jpg"
     },
     {
+      "album": "Euro Section",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Euro Section (Original Mix)",
+        "02. Vivit - Euro Section (Radio Edit)",
+        "03. Vivit - Euro Section (Adam Morris Remix)",
+        "04. Vivit - Euro Section (Adam Morris Radio Edit)"
+      ],
+      "image": "./assets/discography/euro-section.webp"
+    },
+    {
       "album": "Reiwa (令和)",
       "category": "music",
       "tracks": [
@@ -122,6 +323,15 @@
         "03. Vivit - Funabashi-JP (S.Rapid Remix)"
       ],
       "image": "./assets/discography/reiwa.jpg"
+    },
+    {
+      "album": "Clematis",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Clematis (Original Mix)",
+        "02. Vivit - Clematis (Radio Edit)"
+      ],
+      "image": "./assets/discography/clematis.webp"
     },
     {
       "album": "Cyberize Trance City",
@@ -224,6 +434,14 @@
       "image": "./assets/discography/hksea-remixes-vol1.jpg"
     },
     {
+      "album": "Everynight",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Everynight (Original Mix)"
+      ],
+      "image": "./assets/discography/everynight.webp"
+    },
+    {
       "album": "RMS -7",
       "category": "music",
       "tracks": [
@@ -256,6 +474,14 @@
         "10. Vivit - Ryukyu(ganemesREMIX)"
       ],
       "image": "./assets/discography/im-limit.jpg"
+    },
+    {
+      "album": "Desk",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Desk"
+      ],
+      "image": "./assets/discography/desk.webp"
     },
     {
       "album": "Memories No.1",
