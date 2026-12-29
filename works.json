@@ -502,6 +502,20 @@
         "10. Vivit feat. 初音ミク - Love Cheer"
       ],
       "image": "./assets/discography/memories-no1.jpg"
+    },
+    {
+      "album": "同人イベント・委託在庫管理シート",
+      "category": "software",
+      "tracks": [],
+      "image": "./assets/discography/doujin-stock-sheet.jpg",
+      "url": "https://h-k-sea.booth.pm/items/9479687"
+    },
+    {
+      "album": "PHASEDRIFT v1.0",
+      "category": "software",
+      "tracks": [],
+      "image": "./assets/discography/phasedrift.png",
+      "url": "https://vivit-net.github.io/phasedrift/"
     }
   ],
   "work": [
