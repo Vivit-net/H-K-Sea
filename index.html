@@ -416,6 +416,7 @@
       align-items: center;
       justify-content: center;
       padding: 1rem;
+      overflow-y: auto;
       background: rgba(3, 5, 8, 0.86);
       opacity: 0;
       visibility: hidden;
@@ -448,10 +449,6 @@
     }
     .release-track-list {
       overscroll-behavior: contain;
-      max-height: 44vh;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: var(--line-strong) transparent;
     }
     .release-track-list::-webkit-scrollbar {
       width: 6px;
@@ -904,9 +901,9 @@
             <p class="font-mono-tech text-xs text-[var(--muted)] mt-1.5">h-k-sea.booth.pm</p>
           </a>
 
-          <a href="https://github.com/Vivit-net" target="_blank" rel="noopener noreferrer" class="gear-card p-6 block">
-            <p class="font-display font-bold text-xl text-white">GitHub</p>
-            <p class="font-mono-tech text-xs text-[var(--muted)] mt-1.5">github.com/Vivit-net</p>
+          <a href="https://open.spotify.com/intl-ja/artist/5x5SzHbBOur4TqEU84CozG?si=aT6qPyF6Q-qoJisTCUynWg" target="_blank" rel="noopener noreferrer" class="gear-card p-6 block">
+            <p class="font-display font-bold text-xl text-white">Spotify</p>
+            <p class="font-mono-tech text-xs text-[var(--muted)] mt-1.5">open.spotify.com/artist/5x5SzHbBOur4TqEU84CozG</p>
           </a>
         </div>
       </div>
@@ -959,7 +956,7 @@
 
     <!-- ==================== SHARED RELEASE MODAL (WORK / DISCOGRAPHY) ==================== -->
   <div id="release-modal" class="release-modal" role="dialog" aria-modal="true" aria-labelledby="release-modal-title">
-    <div class="release-modal-panel panel chamfer w-full max-w-2xl overflow-hidden shadow-2xl border border-white/15">
+    <div class="release-modal-panel panel chamfer w-full max-w-3xl my-auto overflow-hidden shadow-2xl border border-white/15">
       <div class="flex items-center justify-between gap-4 px-5 py-3 border-b border-white/10 bg-black/40">
         <div class="flex items-center gap-3 min-w-0">
           <span id="release-modal-label" class="font-mono-tech text-[11px] tracking-[0.25em] text-[var(--accent)] uppercase">WORK</span>
@@ -975,7 +972,7 @@
         </div>
         <div class="min-w-0 flex flex-col gap-4">
           <h2 id="release-modal-title" class="font-sub font-bold text-lg sm:text-xl text-white leading-snug break-words"></h2>
-          <div id="release-modal-tracks" class="release-track-list space-y-2 pr-1"></div>
+          <div id="release-modal-tracks" class="release-track-list space-y-1.5"></div>
           <div id="release-modal-link-wrap" class="hidden pt-2 border-t border-white/10">
             <a id="release-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-mono-tech text-xs px-4 py-2 border border-[var(--accent)] text-[var(--accent)] hover:bg-[var(--accent-soft)] transition-colors">
               RELEASE LINK ↗
