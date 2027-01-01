@@ -318,6 +318,14 @@
       "image": "./assets/discography/euro-section.webp"
     },
     {
+      "album": "Island Blue",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Island Blue (Original Mix)"
+      ],
+      "image": "./assets/discography/island-blue.jpg"
+    },
+    {
       "album": "Reiwa (令和)",
       "category": "music",
       "tracks": [
@@ -360,6 +368,16 @@
         "10. S.Rapid - Railway Singing (Japanese Train)"
       ],
       "image": "./assets/discography/world-song-reprint.jpg"
+    },
+    {
+      "album": "Defoliation",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - Defoliation (Original Mix)",
+        "02. Vivit - Defoliation (Mariomos Remix)",
+        "03. Vivit - Defoliation (Z8phyr Remix)"
+      ],
+      "image": "./assets/discography/defoliation.jpg"
     },
     {
       "album": "Special Train Floor",
@@ -411,6 +429,16 @@
         "10. Vivit - China Express(ガネメ・リリィRemix)"
       ],
       "image": "./assets/discography/white-note.jpg"
+    },
+    {
+      "album": "The Ocean Floor",
+      "category": "music",
+      "tracks": [
+        "01. Vivit - The Ocean Floor (Original Mix)",
+        "02. Vivit - The Ocean Floor (Voiceless (DE) Remix)",
+        "03. Vivit - The Ocean Floor (KeyWork Remix)"
+      ],
+      "image": "./assets/discography/the-ocean-floor.jpg"
     },
     {
       "album": "H-K-Sea Remixes Vol.1",
