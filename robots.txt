@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vivit-net.github.io/H-K-Sea/sitemap.xml
