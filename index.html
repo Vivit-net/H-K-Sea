@@ -645,15 +645,19 @@
             <div class="relative w-full max-w-[400px]">
               <div class="absolute -top-3 -right-3 w-full h-full border border-[var(--accent)] opacity-35 chamfer pointer-events-none"></div>
 
-              <div class="avatar-ring chamfer bg-[#080c12] overflow-hidden relative">
-                <img
-                  src="./assets/vivit-icon.png"
-                  alt="Vivit アーティストアイコン"
-                  class="w-full h-auto aspect-square object-cover block"
-                >
-                <div class="absolute bottom-0 left-0 right-0 z-10 p-5 flex items-end justify-between gap-3">
+              <div class="avatar-ring chamfer bg-[#080c12] overflow-hidden relative aspect-square">
+                <canvas
+                  id="vivit-3d-canvas"
+                  aria-label="Vivit 3Dブロックキャラクター"
+                  class="w-full h-full block cursor-grab active:cursor-grabbing relative z-10"
+                ></canvas>
+                <div class="absolute top-3.5 left-4 z-20 pointer-events-none flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.2em] text-white/65">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+                  <span>3D MODEL // DRAG</span>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 z-20 p-5 flex items-end justify-between gap-3 pointer-events-none">
                   <div>
-                    <p class="font-mono-tech text-[10px] tracking-[0.25em] text-[var(--accent)]">UNIT // 01</p>
+                    <p class="font-mono-tech text-[10px] tracking-[0.25em] text-[var(--accent)]">3D // INTERACTIVE</p>
                     <p class="font-display font-bold text-xl text-white tracking-wide">Vivit</p>
                   </div>
                   <div class="text-right font-mono-tech text-[10px] text-white/80 leading-tight">
@@ -713,6 +717,23 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <!-- Left: Avatar + Alias Switcher -->
           <div class="lg:col-span-4 space-y-5">
+            <div class="avatar-ring chamfer bg-[#080c12] overflow-hidden relative">
+              <img
+                src="./assets/vivit-icon.png"
+                alt="Vivit アーティストアイコン"
+                class="w-full h-auto aspect-square object-cover block"
+              >
+              <div class="absolute bottom-0 left-0 right-0 z-10 p-5 flex items-end justify-between gap-3">
+                <div>
+                  <p class="font-mono-tech text-[10px] tracking-[0.25em] text-[var(--accent)]">UNIT // 01</p>
+                  <p class="font-display font-bold text-xl text-white tracking-wide">Vivit</p>
+                </div>
+                <div class="text-right font-mono-tech text-[10px] text-white/80 leading-tight">
+                  <p>JP // H-K-Sea</p>
+                </div>
+              </div>
+            </div>
+
             <div class="panel corner-ticks p-5 space-y-5">
               <div class="flex items-center justify-between gap-4">
                 <div>
@@ -2790,6 +2811,425 @@ const fallbackDiscography = [
         if (prefersReduced) {
           window.addEventListener('scroll', renderFrame, { passive: true });
         }
+      }
+
+      if (document.readyState === 'complete') {
+        boot();
+      } else {
+        window.addEventListener('load', boot);
+      }
+    })();
+  </script>
+  <script>
+    (function initHomeVivit3D() {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function boot() {
+        if (!window.THREE) return;
+        var canvas = document.getElementById('vivit-3d-canvas');
+        var homeSection = document.getElementById('page-home');
+        if (!canvas || !homeSection) return;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true,
+            powerPreference: 'low-power'
+          });
+        } catch (e) {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.14;
+
+        var scene = new THREE.Scene();
+        var camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+        camera.position.set(0, 2.55, 9.6);
+        camera.lookAt(0, 2.25, 0);
+
+        var modeColors = {
+          trance: new THREE.Color(0x00e5ff),
+          house: new THREE.Color(0x00ffaa),
+          hard: new THREE.Color(0xff3366)
+        };
+        var currentAccent = (modeColors[document.body.getAttribute('data-mode')] || modeColors.trance).clone();
+        var targetAccent = currentAccent.clone();
+
+        var hemi = new THREE.HemisphereLight(0xdbeeff, 0x101622, 1.0);
+        scene.add(hemi);
+
+        var keyLight = new THREE.DirectionalLight(0xfff5ec, 2.05);
+        keyLight.position.set(4.2, 7.2, 6.0);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(512, 512);
+        keyLight.shadow.bias = -0.0006;
+        scene.add(keyLight);
+
+        var fillLight = new THREE.DirectionalLight(0x88b8ff, 0.78);
+        fillLight.position.set(-4.8, 3.0, 3.6);
+        scene.add(fillLight);
+
+        var rimLight = new THREE.PointLight(currentAccent.getHex(), 20, 16, 1.6);
+        rimLight.position.set(-3.0, 4.1, -3.4);
+        scene.add(rimLight);
+
+        var backLight = new THREE.PointLight(0x0096e0, 12, 14, 1.5);
+        backLight.position.set(3.2, 2.1, -3.0);
+        scene.add(backLight);
+
+        var skinMat = new THREE.MeshStandardMaterial({ color: 0xf0be9c, roughness: 0.34, metalness: 0.03 });
+        var skinSideMat = new THREE.MeshStandardMaterial({ color: 0xe3ad8a, roughness: 0.36, metalness: 0.03 });
+        var skinSeamMat = new THREE.MeshStandardMaterial({ color: 0xc48b69, roughness: 0.48, metalness: 0.02 });
+        var hairMat = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.24, metalness: 0.12 });
+        var browMat = new THREE.MeshStandardMaterial({ color: 0x1f1916, roughness: 0.32, metalness: 0.06 });
+        var smileMat = new THREE.MeshStandardMaterial({ color: 0x522914, roughness: 0.35 });
+        var shirtMat = new THREE.MeshStandardMaterial({ color: 0x171b22, roughness: 0.38, metalness: 0.08 });
+        var shoeMat = new THREE.MeshStandardMaterial({ color: 0x12161d, roughness: 0.34, metalness: 0.14 });
+        var soleMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.6, metalness: 0.05 });
+        var seamMat = new THREE.MeshStandardMaterial({ color: 0x0b0e13, roughness: 0.5 });
+        var hpMat = new THREE.MeshStandardMaterial({ color: 0x0b9ce0, roughness: 0.22, metalness: 0.18 });
+        var hpMidMat = new THREE.MeshStandardMaterial({ color: 0x0783c4, roughness: 0.25, metalness: 0.16 });
+        var hpDarkMat = new THREE.MeshStandardMaterial({ color: 0x065480, roughness: 0.32, metalness: 0.12 });
+        var hpSeamMat = new THREE.MeshStandardMaterial({ color: 0x044066, roughness: 0.42, metalness: 0.10 });
+        var accentEmissiveMat = new THREE.MeshStandardMaterial({
+          color: currentAccent.getHex(),
+          emissive: currentAccent.getHex(),
+          emissiveIntensity: 1.45,
+          roughness: 0.2,
+          metalness: 0.2
+        });
+
+        function addBrick(parent, w, h, d, x, y, z, mat, rx, ry, rz) {
+          var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          mesh.position.set(x, y, z);
+          mesh.rotation.set(rx || 0, ry || 0, rz || 0);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          parent.add(mesh);
+          return mesh;
+        }
+
+        function addStud(parent, x, y, z, mat, r, h) {
+          var mesh = new THREE.Mesh(new THREE.CylinderGeometry(r || 0.11, r || 0.11, h || 0.065, 16), mat);
+          mesh.position.set(x, y, z);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          parent.add(mesh);
+          return mesh;
+        }
+
+        var vivit = new THREE.Group();
+        scene.add(vivit);
+
+        // Legs & Shoes
+        [-1, 1].forEach(function (side) {
+          var g = new THREE.Group();
+          var x = side * 0.42;
+          addBrick(g, 0.56, 0.14, 0.88, x, 0.07, 0.10, soleMat);
+          addBrick(g, 0.52, 0.26, 0.82, x, 0.27, 0.09, shoeMat);
+          addBrick(g, 0.50, 0.18, 0.30, x, 0.23, 0.44, shoeMat, 0.22, 0, 0);
+          addBrick(g, 0.30, 0.055, 0.07, x, 0.41, 0.26, accentEmissiveMat);
+          addBrick(g, 0.30, 0.055, 0.07, x, 0.37, 0.39, accentEmissiveMat);
+          addBrick(g, 0.04, 0.11, 0.16, x + side * 0.265, 0.28, -0.02, accentEmissiveMat);
+          addBrick(g, 0.42, 0.52, 0.44, x, 0.65, -0.03, skinMat);
+          addBrick(g, 0.54, 0.52, 0.56, x, 1.15, -0.02, shirtMat);
+          addBrick(g, 0.54, 0.025, 0.57, x, 0.90, -0.02, seamMat);
+          vivit.add(g);
+        });
+
+        addBrick(vivit, 1.38, 0.30, 0.58, 0, 1.48, -0.02, shirtMat);
+
+        // Torso
+        var torso = new THREE.Group();
+        vivit.add(torso);
+        addBrick(torso, 1.38, 1.16, 0.64, 0, 2.16, -0.02, shirtMat);
+        addBrick(torso, 1.40, 0.022, 0.66, 0, 1.88, -0.02, seamMat);
+        addBrick(torso, 1.40, 0.022, 0.66, 0, 2.22, -0.02, seamMat);
+        addBrick(torso, 1.40, 0.022, 0.66, 0, 2.52, -0.02, seamMat);
+        addBrick(torso, 0.022, 1.16, 0.66, 0, 2.16, -0.02, seamMat);
+        addBrick(torso, 0.56, 0.22, 0.48, 0, 2.82, -0.02, skinMat);
+
+        // Arms + Smartwatch
+        var leftArm = new THREE.Group();
+        leftArm.position.set(-0.76, 2.58, -0.02);
+        torso.add(leftArm);
+        addBrick(leftArm, 0.42, 0.44, 0.48, -0.14, -0.18, 0, shirtMat, 0, 0, -0.22);
+        addBrick(leftArm, 0.34, 0.68, 0.38, -0.26, -0.66, 0.04, skinMat, -0.12, 0, -0.08);
+        addBrick(leftArm, 0.26, 0.24, 0.26, -0.28, -1.04, 0.10, skinMat);
+        addBrick(leftArm, 0.40, 0.14, 0.44, -0.27, -0.84, 0.07, shoeMat, -0.12, 0, -0.08);
+        addBrick(leftArm, 0.22, 0.22, 0.12, -0.28, -0.83, 0.29, shoeMat, -0.12, 0, -0.08);
+        addBrick(leftArm, 0.16, 0.16, 0.03, -0.28, -0.83, 0.35, accentEmissiveMat, -0.12, 0, -0.08);
+
+        var rightArm = new THREE.Group();
+        rightArm.position.set(0.76, 2.58, -0.02);
+        torso.add(rightArm);
+        addBrick(rightArm, 0.42, 0.44, 0.48, 0.14, -0.18, 0, shirtMat, 0, 0, 0.22);
+        addBrick(rightArm, 0.34, 0.68, 0.38, 0.26, -0.66, 0.04, skinMat, -0.12, 0, 0.08);
+        addBrick(rightArm, 0.26, 0.24, 0.26, 0.28, -1.04, 0.10, skinMat);
+
+        // Head & Modular Brick Face
+        var head = new THREE.Group();
+        head.position.set(0, 3.68, -0.02);
+        vivit.add(head);
+
+        addBrick(head, 1.56, 1.48, 1.38, 0, -0.02, -0.04, skinSeamMat);
+        [-1, 1].forEach(function (side) {
+          var sx = side * 0.80;
+          addBrick(head, 0.16, 0.72, 1.18, sx, 0.24, -0.05, skinSideMat);
+          addBrick(head, 0.16, 0.70, 1.18, sx, -0.49, -0.05, skinSideMat);
+        });
+
+        var faceZ = 0.67;
+        var tileD = 0.13;
+        addBrick(head, 0.46, 0.36, tileD, -0.48, 0.50, faceZ, skinMat);
+        addBrick(head, 0.46, 0.36, tileD,  0.00, 0.50, faceZ, skinMat);
+        addBrick(head, 0.46, 0.36, tileD,  0.48, 0.50, faceZ, skinMat);
+
+        addBrick(head, 0.54, 0.50, tileD, -0.44, 0.05, faceZ, skinMat);
+        addBrick(head, 0.30, 0.50, tileD,  0.00, 0.05, faceZ, skinMat);
+        addBrick(head, 0.54, 0.50, tileD,  0.44, 0.05, faceZ, skinMat);
+
+        addBrick(head, 0.36, 0.56, tileD, -0.53, -0.50, faceZ, skinMat);
+        addBrick(head, 0.66, 0.56, tileD,  0.00, -0.50, faceZ, skinMat);
+        addBrick(head, 0.36, 0.56, tileD,  0.53, -0.50, faceZ, skinMat);
+        addBrick(head, 1.24, 0.15, 1.18, 0, -0.84, 0.00, skinSideMat);
+
+        // Eyes (single upper-left highlight)
+        function createEyeTileTexture(isRightEye) {
+          var c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 256;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#f0be9c';
+          ctx.fillRect(0, 0, 256, 256);
+          ctx.strokeStyle = 'rgba(180, 120, 86, 0.25)';
+          ctx.lineWidth = 6;
+          ctx.strokeRect(3, 3, 250, 250);
+
+          ctx.fillStyle = '#f8f9fb';
+          ctx.beginPath();
+          ctx.roundRect(42, 44, 172, 168, [56, 56, 36, 36]);
+          ctx.fill();
+
+          var irisX = isRightEye ? 48 : 66;
+          var irisW = 142;
+          var irisH = 156;
+          ctx.fillStyle = '#4c240f';
+          ctx.beginPath();
+          ctx.roundRect(irisX, 54, irisW, irisH, [42, 42, 34, 34]);
+          ctx.fill();
+
+          ctx.fillStyle = '#7c431f';
+          ctx.beginPath();
+          ctx.roundRect(irisX + 22, 146, irisW - 44, 46, 20);
+          ctx.fill();
+
+          ctx.fillStyle = '#241007';
+          ctx.beginPath();
+          ctx.roundRect(irisX + 36, 98, irisW - 72, 68, 22);
+          ctx.fill();
+
+          ctx.fillStyle = '#2c1408';
+          ctx.beginPath();
+          ctx.roundRect(36, 36, 184, 42, [34, 34, 10, 10]);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(irisX + 18, 76, 40, 40);
+
+          var tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+          return tex;
+        }
+
+        var leftEyeMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.42, 0.42),
+          new THREE.MeshStandardMaterial({ map: createEyeTileTexture(false), roughness: 0.28, metalness: 0.04 })
+        );
+        leftEyeMesh.position.set(-0.42, 0.03, faceZ + tileD / 2 + 0.004);
+        head.add(leftEyeMesh);
+
+        var rightEyeMesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.42, 0.42),
+          new THREE.MeshStandardMaterial({ map: createEyeTileTexture(true), roughness: 0.28, metalness: 0.04 })
+        );
+        rightEyeMesh.position.set(0.42, 0.03, faceZ + tileD / 2 + 0.004);
+        head.add(rightEyeMesh);
+
+        addBrick(head, 0.38, 0.08, 0.04, -0.42, 0.33, faceZ + tileD / 2 + 0.015, browMat, 0, 0, 0.03);
+        addBrick(head, 0.38, 0.08, 0.04,  0.42, 0.33, faceZ + tileD / 2 + 0.015, browMat, 0, 0, -0.03);
+        addBrick(head, 0.21, 0.26, 0.14, 0, -0.14, faceZ + tileD / 2 + 0.055, skinMat);
+        addBrick(head, 0.20, 0.025, 0.12, 0, -0.275, faceZ + tileD / 2 + 0.045, skinSeamMat);
+
+        var mouthZ = faceZ + tileD / 2 + 0.01;
+        addBrick(head, 0.34, 0.045, 0.03,  0.00, -0.47, mouthZ, smileMat);
+        addBrick(head, 0.07, 0.045, 0.03, -0.19, -0.435, mouthZ, smileMat);
+        addBrick(head, 0.07, 0.045, 0.03,  0.19, -0.435, mouthZ, smileMat);
+        addBrick(head, 0.05, 0.04,  0.03, -0.24, -0.405, mouthZ, smileMat);
+        addBrick(head, 0.05, 0.04,  0.03,  0.24, -0.405, mouthZ, smileMat);
+
+        // Studded Hair
+        addBrick(head, 1.82, 0.56, 1.56, 0, 0.80, -0.04, hairMat);
+        addBrick(head, 1.80, 1.48, 0.42, 0, 0.18, -0.64, hairMat);
+        addBrick(head, 0.22, 0.82, 0.86, -0.86, 0.28, -0.06, hairMat);
+        addBrick(head, 0.22, 0.82, 0.86,  0.86, 0.28, -0.06, hairMat);
+        addBrick(head, 0.34, 0.44, 0.26, -0.68, 0.58, 0.66, hairMat);
+        addBrick(head, 0.32, 0.34, 0.28, -0.38, 0.64, 0.68, hairMat, 0, 0, 0.12);
+        addBrick(head, 0.30, 0.46, 0.29, -0.08, 0.61, 0.69, hairMat, 0, 0, 0.22);
+        addBrick(head, 0.30, 0.36, 0.29,  0.24, 0.66, 0.68, hairMat, 0, 0, -0.10);
+        addBrick(head, 0.36, 0.46, 0.27,  0.60, 0.57, 0.66, hairMat);
+        addBrick(head, 1.44, 0.22, 1.18, 0, 1.16, -0.04, hairMat);
+        [-0.48, -0.16, 0.16, 0.48].forEach(function (sx) {
+          [-0.42, -0.06, 0.30].forEach(function (sz) {
+            addStud(head, sx, 1.30, sz, hairMat, 0.11, 0.07);
+          });
+        });
+
+        // Block-built Studio Headphones
+        var bandSegs = 11;
+        for (var i = 0; i < bandSegs; i++) {
+          var u = i / (bandSegs - 1);
+          var theta = u * Math.PI;
+          var rx = 1.15;
+          var ry = 1.24;
+          var bx = Math.cos(theta) * rx;
+          var by = 0.20 + Math.sin(theta) * ry;
+          var rotZ = theta - Math.PI / 2;
+          addBrick(head, 0.34, 0.16, 0.44, bx, by, -0.02, i % 2 === 0 ? hpMat : hpMidMat, 0, 0, rotZ);
+          addBrick(head, 0.30, 0.06, 0.36, Math.cos(theta) * (rx - 0.10), 0.20 + Math.sin(theta) * (ry - 0.10), -0.02, hpDarkMat, 0, 0, rotZ);
+        }
+
+        [-1, 1].forEach(function (side) {
+          var cup = new THREE.Group();
+          cup.position.set(side * 1.00, 0.02, -0.02);
+          addBrick(cup, 0.22, 0.34, 0.34, side * 0.16, 0.48, 0, hpMidMat);
+          addBrick(cup, 0.24, 0.04, 0.36, side * 0.16, 0.34, 0, hpSeamMat);
+          addBrick(cup, 0.18, 0.92, 0.62, side * 0.02, 0, 0, hpDarkMat);
+          addBrick(cup, 0.18, 0.62, 0.92, side * 0.02, 0, 0, hpDarkMat);
+          addBrick(cup, 0.22, 0.88, 0.56, side * 0.18, 0, 0, hpMat);
+          addBrick(cup, 0.22, 0.56, 0.88, side * 0.18, 0, 0, hpMat);
+          addBrick(cup, 0.23, 0.025, 0.89, side * 0.18,  0.18, 0, hpSeamMat);
+          addBrick(cup, 0.23, 0.025, 0.89, side * 0.18, -0.18, 0, hpSeamMat);
+          addBrick(cup, 0.14, 0.64, 0.42, side * 0.33, 0, 0, hpMidMat);
+          addBrick(cup, 0.14, 0.42, 0.64, side * 0.33, 0, 0, hpMidMat);
+          addBrick(cup, 0.08, 0.28, 0.28, side * 0.41, 0, 0, hpMat);
+          addBrick(cup, 0.05, 0.14, 0.14, side * 0.45, 0, 0, hpDarkMat);
+          addBrick(cup, 0.04, 0.06, 0.34, side * 0.405,  0.24, 0, accentEmissiveMat);
+          addBrick(cup, 0.04, 0.06, 0.34, side * 0.405, -0.24, 0, accentEmissiveMat);
+          var capStud = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.05, 14), accentEmissiveMat);
+          capStud.rotation.z = Math.PI / 2;
+          capStud.position.set(side * 0.475, 0, 0);
+          cup.add(capStud);
+          head.add(cup);
+        });
+
+        // Compact Studio Plinth
+        var plinth = new THREE.Group();
+        scene.add(plinth);
+        var baseDisc = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.92, 2.10, 0.20, 48),
+          new THREE.MeshStandardMaterial({ color: 0x0d121a, roughness: 0.42, metalness: 0.65 })
+        );
+        baseDisc.position.y = -0.10;
+        baseDisc.receiveShadow = true;
+        plinth.add(baseDisc);
+
+        var plinthRing = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.028, 12, 64), accentEmissiveMat);
+        plinthRing.rotation.x = Math.PI / 2;
+        plinthRing.position.y = 0.01;
+        plinth.add(plinthRing);
+
+        // Resize to container
+        function syncSize() {
+          var rect = canvas.getBoundingClientRect();
+          var w = Math.max(1, Math.round(rect.width));
+          var h = Math.max(1, Math.round(rect.height));
+          if (w > 1 && h > 1) {
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          }
+        }
+        syncSize();
+        window.addEventListener('resize', syncSize, { passive: true });
+        if (window.ResizeObserver) {
+          new ResizeObserver(syncSize).observe(canvas);
+        }
+
+        // Drag-to-rotate + gentle scroll angle response
+        var dragging = false;
+        var lastX = 0;
+        var dragYaw = 0;
+        var targetDragYaw = 0;
+        var scrollYaw = 0;
+        var targetScrollYaw = 0;
+
+        canvas.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          lastX = e.clientX;
+          if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+        });
+        window.addEventListener('pointerup', function () { dragging = false; });
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          targetDragYaw += (e.clientX - lastX) * 0.008;
+          lastX = e.clientX;
+        });
+
+        function onScroll() {
+          var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var frac = Math.min(1, Math.max(0, window.scrollY / max));
+          targetScrollYaw = frac * 0.85;
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Sync live with Signal Mode
+        var obs = new MutationObserver(function () {
+          var m = document.body.getAttribute('data-mode') || 'trance';
+          targetAccent = modeColors[m] || modeColors.trance;
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+
+        var clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          // Pause rendering when Home is hidden to keep other pages super light
+          if (!homeSection.classList.contains('active')) {
+            clock.getDelta();
+            return;
+          }
+          var dt = Math.min(clock.getDelta(), 0.05);
+          var elapsed = clock.elapsedTime;
+
+          currentAccent.lerp(targetAccent, Math.min(1, dt * 5.0));
+          accentEmissiveMat.color.copy(currentAccent);
+          accentEmissiveMat.emissive.copy(currentAccent);
+          rimLight.color.copy(currentAccent);
+
+          dragYaw += (targetDragYaw - dragYaw) * Math.min(1, dt * 5.5);
+          scrollYaw += (targetScrollYaw - scrollYaw) * Math.min(1, dt * 4.0);
+
+          var idleYaw = prefersReduced ? 0 : Math.sin(elapsed * 0.55) * 0.24;
+          vivit.rotation.y = idleYaw + dragYaw + scrollYaw;
+
+          if (!prefersReduced) {
+            vivit.position.y = Math.sin(elapsed * 1.8) * 0.035;
+            head.rotation.z = Math.sin(elapsed * 1.05) * 0.025;
+            head.rotation.x = Math.sin(elapsed * 1.5) * 0.02;
+            leftArm.rotation.x = Math.sin(elapsed * 1.35) * 0.03;
+            rightArm.rotation.x = -Math.sin(elapsed * 1.35) * 0.03;
+            accentEmissiveMat.emissiveIntensity = 1.25 + Math.sin(elapsed * 4.0) * 0.3;
+          }
+
+          renderer.render(scene, camera);
+        }
+        animate();
       }
 
       if (document.readyState === 'complete') {
