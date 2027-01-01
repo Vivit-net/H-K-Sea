@@ -397,6 +397,14 @@
       "image": "./assets/discography/special-train-floor.jpg"
     },
     {
+      "album": "Flying Cannon",
+      "category": "music",
+      "tracks": [
+        "01. S.Rapid - Flying Cannon (Original Mix)"
+      ],
+      "image": "./assets/discography/flying-cannon.jpg"
+    },
+    {
       "album": "Classic Beat Collection",
       "category": "music",
       "tracks": [
